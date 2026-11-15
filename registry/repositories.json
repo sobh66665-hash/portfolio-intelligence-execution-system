@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "registry_status": "initial_read_only_inventory",
+  "last_verified_utc": "2026-11-15",
+  "default_access_mode": "read_only",
+  "sync_mode": "manual_pull_until_runtime_sync_is_approved",
+  "repositories": [
+    {
+      "repository_full_name": "sobh66665-hash/i-skills-agents-hub-",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "portfolio-council",
+      "description": "canonical advisory-skill hub",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/ruflo",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "orchestration-research",
+      "description": "user-owned Ruflo reference repository; README-only snapshot",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/loqta-restaurant-growth-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "loqta",
+      "description": "restaurant growth research agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/loqta-fashion-lead-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "fashion-leads",
+      "description": "fashion lead research agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/saudi-career-outreach-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "career",
+      "description": "career research and outreach drafting agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/freelance-services-growth-ageNt",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "freelance",
+      "description": "freelance services growth agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/khdm-product-technical-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "khdm",
+      "description": "product and technical advisory agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/khdm-investor-dealflow-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "khdm",
+      "description": "investor dealflow agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/khdm-linkedin-growth-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "khdm",
+      "description": "LinkedIn growth agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/khdm-course-marketing-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "khdm",
+      "description": "course marketing agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/cfo-insight-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "cfo-insight",
+      "description": "CFO Insight agent repository",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/cfo-insight-2",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "cfo-insight",
+      "description": "CFO Insight related repository; role/status to reconcile",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/cfo-insight-website",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "cfo-insight",
+      "description": "CFO Insight website/application repository",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/brand-memory-recall-agent",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "brand-memory",
+      "description": "brand memory recall agent",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/internal-control-assessment",
+      "default_branch": "main",
+      "visibility": "public",
+      "project_family": "internal-controls",
+      "description": "internal control assessment repository",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    },
+    {
+      "repository_full_name": "sobh66665-hash/portfolio-intelligence-execution-system",
+      "default_branch": "main",
+      "visibility": "private",
+      "project_family": "pies",
+      "description": "central portfolio control-plane repository",
+      "access_mode": "read_only",
+      "write_authorized": false,
+      "runtime_connected": false,
+      "verification": "GitHub repository listing and main-branch tree inspected"
+    }
+  ]
+}
