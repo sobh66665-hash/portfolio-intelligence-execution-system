@@ -32,22 +32,26 @@
       "default_branch": "main",
       "visibility": "private",
       "project_family": "loqta",
-      "description": "restaurant growth research agent",
+      "description": "canonical Loqta shared lead processing/search repository for restaurant and fashion sectors; separate sector data and qualification rules",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected",
+      "lifecycle_status": "active_canonical",
+      "canonical_location": "main"
     },
     {
       "repository_full_name": "sobh66665-hash/loqta-fashion-lead-agent",
       "default_branch": "main",
       "visibility": "private",
       "project_family": "fashion-leads",
-      "description": "fashion lead research agent",
+      "description": "source reference and rollback copy for fashion data/qualification rules consolidated into loqta-restaurant-growth-agent",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected",
+      "lifecycle_status": "reference_after_consolidation",
+      "canonical_location": "sobh66665-hash/loqta-restaurant-growth-agent/data/leads/fashion.csv"
     },
     {
       "repository_full_name": "sobh66665-hash/saudi-career-outreach-agent",
@@ -87,33 +91,39 @@
       "default_branch": "main",
       "visibility": "private",
       "project_family": "khdm",
-      "description": "investor dealflow agent",
+      "description": "source reference for Investor & Dealflow module; consolidated documentation in khdm-linkedin-growth-agent/modules/investor-dealflow",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected",
+      "lifecycle_status": "reference_after_consolidation",
+      "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/investor-dealflow/"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-linkedin-growth-agent",
       "default_branch": "main",
       "visibility": "private",
       "project_family": "khdm",
-      "description": "LinkedIn growth agent",
+      "description": "canonical Khdm Growth repository: Investor & Dealflow, LinkedIn Growth, Course Marketing, and shared draft-only content skills",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected",
+      "lifecycle_status": "active_canonical",
+      "canonical_location": "main"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-course-marketing-agent",
       "default_branch": "main",
       "visibility": "private",
       "project_family": "khdm",
-      "description": "course marketing agent",
+      "description": "source reference for Course Marketing module; consolidated documentation in khdm-linkedin-growth-agent/modules/course-marketing",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected",
+      "lifecycle_status": "reference_after_consolidation",
+      "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/course-marketing/"
     },
     {
       "repository_full_name": "sobh66665-hash/cfo-insight-agent",
@@ -131,11 +141,13 @@
       "default_branch": "main",
       "visibility": "private",
       "project_family": "cfo-insight",
-      "description": "CFO Insight related repository; role/status to reconcile",
+      "description": "frozen reference archive after reusable draft-only LinkedIn content skills migrated into Khdm Growth; original ZIP retained",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected",
+      "lifecycle_status": "frozen_reference",
+      "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/shared-content-engine/"
     },
     {
       "repository_full_name": "sobh66665-hash/cfo-insight-website",
