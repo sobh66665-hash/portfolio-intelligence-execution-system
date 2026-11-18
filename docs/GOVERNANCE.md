@@ -49,3 +49,11 @@ The owner must be able to stop new task execution centrally. After stop, agents 
 
 ## 10. Change control
 Governance changes require a documented proposal, impact/risk assessment, and owner approval. A policy update does not retroactively authorize prior or pending actions.
+
+
+## 11. Brand Memory module
+- Brand Memory specifications are maintained under `docs/brand-memory/`.
+- The migrated portfolio seed is historical and provisional; it is not the verified current project registry.
+- Brand stories, customer information, metrics, and context remain isolated by brand/project.
+- The separate Lovable Brand Memory Hub is a browser-local prototype, not PIES runtime or source of truth. Lovable remains read-only until a separate integration is approved.
+- The Brand Memory agent repository is frozen as a reference archive after this migration; preserve its ZIP and do not delete it.
