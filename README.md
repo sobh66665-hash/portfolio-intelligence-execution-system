@@ -5,6 +5,7 @@ PIES is the central, human-governed coordination layer for the project portfolio
 ## Start here
 - [Technical Architecture v1.0](docs/architecture/TECHNICAL_ARCHITECTURE_v1.0.md)
 - [Governance & Operating Rules](docs/GOVERNANCE.md)
+- [Brand Memory module](docs/brand-memory/README.md)
 - [Repository Registry](registry/repositories.json)
 - [Agent & Council Registry](registry/AGENTS.md)
 - [Council Coordination Protocol](council/COORDINATION.md)

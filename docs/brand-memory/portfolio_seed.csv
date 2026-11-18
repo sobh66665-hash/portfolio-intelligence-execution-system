@@ -1,0 +1,11 @@
+project_name,provisional_category,status,confidence,source,notes
+CFO Insight Website,Financial advisory / CFO services,needs_validation,low,Lovable workspace,Provisional description; verify offering and active status
+Founder Pipeline CRM,Internal tool / founder pipeline,needs_validation,low,Lovable workspace,May be an internal tool rather than a consumer brand
+loqta app,Surplus-food marketplace / operations,needs_validation,low,Lovable workspace,Verify current product and market status
+Loqta Finance Hub,Finance operations / internal tool,needs_validation,low,Lovable workspace,May be internal tooling rather than a consumer brand
+Savvy Bites,Unknown / possibly food-related,needs_validation,low,Lovable workspace,Do not infer business model from name alone
+Daily Deal Drop,Unknown / possibly deals-related,needs_validation,low,Lovable workspace,Do not infer business model from name alone
+Creative Canvas,Unknown,needs_validation,low,Lovable workspace,Validate purpose and whether it is active
+San3a,Home services marketplace,needs_validation,low,Lovable workspace,Verify product status and intended geography
+Loqta Modah Style,Fashion marketplace,needs_validation,low,Lovable workspace,Verify whether active and distinct from alternate project
+loqta modah new3 designe,Possible alternate fashion project,needs_validation,low,Lovable workspace,Potential duplicate; confirm before merging
