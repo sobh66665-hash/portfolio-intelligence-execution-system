@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "registry_status": "initial_read_only_inventory",
-  "last_verified_utc": "2026-11-15",
+  "last_verified_utc": "2026-11-18",
   "default_access_mode": "read_only",
   "sync_mode": "manual_pull_until_runtime_sync_is_approved",
   "repositories": [
@@ -153,11 +153,13 @@
       "default_branch": "main",
       "visibility": "private",
       "project_family": "brand-memory",
-      "description": "brand memory recall agent",
+      "description": "frozen reference archive; canonical specifications migrated to PIES docs/brand-memory",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "ZIP contents inspected; six specification/data files migrated and verified in PIES; original ZIP retained",
+      "lifecycle_status": "frozen_reference",
+      "canonical_location": "portfolio-intelligence-execution-system/docs/brand-memory/"
     },
     {
       "repository_full_name": "sobh66665-hash/internal-control-assessment",
