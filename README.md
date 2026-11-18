@@ -13,8 +13,9 @@ PIES is the central, human-governed coordination layer for the project portfolio
 
 ## Connected source repositories
 - [AI Skills & Agents Hub](https://github.com/sobh66665-hash/i-skills-agents-hub-) — canonical advisory skills and council policies.
-- [Loqta Restaurant Growth Agent](https://github.com/sobh66665-hash/loqta-restaurant-growth-agent)
-- [Loqta Fashion Lead Agent](https://github.com/sobh66665-hash/loqta-fashion-lead-agent)
+- [Loqta Shared Search Engine](https://github.com/sobh66665-hash/loqta-restaurant-growth-agent) — restaurant and fashion modules with sector-isolated inputs.
+- [Khdm Growth Agent](https://github.com/sobh66665-hash/khdm-linkedin-growth-agent) — investor dealflow, LinkedIn growth, course marketing, and shared draft-only content skills.
+- Original Khdm investor/course and Loqta fashion repositories remain preserved as reference/rollback copies.
 - [CFO Insight Website](https://github.com/sobh66665-hash/cfo-insight-website)
 - [Ruflo reference repository](https://github.com/sobh66665-hash/ruflo) — evaluation candidate only.
 
