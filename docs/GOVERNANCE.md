@@ -1,6 +1,6 @@
 # PIES Governance & Bounded Autonomy Rules
 
-**Status:** Owner-approved policy update proposed on `feat/bounded-agent-autonomy`; runtime enforcement is not yet implemented.  
+**Status:** Owner-approved bounded-autonomy policy baseline merged on 3 December 2026; runtime enforcement is not yet implemented.  
 **Owner:** Human portfolio owner  
 **Applies to:** PIES core, connected agents, and registered project connectors
 
