@@ -30,4 +30,4 @@ The complete initial inventory is maintained in `registry/repositories.json`.
 - Total portfolio spending ceiling: USD 200/month, inclusive of existing costs.
 
 ## Important integration status
-GitHub metadata and repository trees have been inspected through the connected GitHub account in the current assistant workflow. This is not yet a persistent PIES runtime connection, scheduled synchronization, webhook, or executable agent orchestration service. Ruflo has not been installed or activated.
+See [STATUS.md](STATUS.md) — the single source of truth for runtime, GitHub connection, spending and open decisions.

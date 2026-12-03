@@ -1,11 +1,7 @@
 # GitHub Read-Only Integration Register
 
 ## Current state
-- GitHub connector is accessible in the current assistant workflow.
-- PIES central repository and listed project repositories were discoverable.
-- Repository metadata and default-branch trees were inspected read-only.
-- No GitHub App installation, webhook, OAuth scope change, deploy key, PAT, or new credential was created.
-- No project repository other than PIES was modified.
+See [STATUS.md](../STATUS.md). This register keeps only the rules below.
 
 ## Registered repositories
 See `registry/repositories.json` for the initial inventory and per-repository access flags.

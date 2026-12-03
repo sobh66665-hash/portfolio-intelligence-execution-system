@@ -15,6 +15,8 @@ Coordinate the existing advisory council and project agents across the portfolio
 9. **Execution:** only approved, scoped, reversible tasks may proceed within their permission.
 10. **Learning:** compare outcome with forecast and update project-specific records.
 
+> Naming note: "Buffett-style" and "Bezos-style" lenses are now the `capital-allocation-advisor` and `customer-growth-advisor` skills (hub v1.2).
+
 ## 3. Council brief format
 - Portfolio priority and why now
 - FACT / ASSUMPTION / UNKNOWN
@@ -57,4 +59,4 @@ Coordinate the existing advisory council and project agents across the portfolio
 These are operating templates; scheduled automation is not enabled by this document.
 
 ## 7. Current connection state
-GitHub repository metadata and main-branch trees have been inspected through the connected GitHub account. This is a manual, read-only connection available in the current assistant workflow. It does not create a persistent PIES service, webhook, scheduled sync, or executable council runtime.
+See [STATUS.md](../STATUS.md).

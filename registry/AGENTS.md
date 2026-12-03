@@ -12,9 +12,9 @@
 | Role | Mandate | Current source | Operating mode |
 |---|---|---|---|
 | CEO / Owner | Final priorities, approvals, risk acceptance, budget | Human owner | Decision authority |
-| CEO Copilot / Chief of Staff | Evidence synthesis, portfolio priorities, action tracking, challenge | PIES coordination design | Advisory; no self-approval |
-| Buffett-style advisor | Capital allocation, cash flow, downside, margin of safety, opportunity cost | `skills/warren-buffett-advisor/SKILL.md` | Simulated perspective |
-| Bezos-style advisor | Customer value, long-term growth, operating scale, reversible experiments | `skills/jeff-bezos-advisor/SKILL.md` | Simulated perspective |
+| CEO Copilot / Chief of Staff | Evidence synthesis, portfolio priorities, action tracking, challenge | `skills/ceo-copilot/SKILL.md` (hub v1.2, **proposed**) | Advisory; no self-approval |
+| Capital Allocation Advisor (was "Buffett-style") | Capital allocation, cash flow, downside, margin of safety, opportunity cost | `skills/capital-allocation-advisor/SKILL.md` | Simulated perspective |
+| Customer & Growth Advisor (was "Bezos-style") | Customer value, long-term growth, operating scale, reversible experiments | `skills/customer-growth-advisor/SKILL.md` | Simulated perspective |
 
 ## Existing specialist roles in the hub
 | Role | Mandate | Canonical skill |
@@ -36,7 +36,7 @@
 The hub registry documents UX/UI as approved council roles but does not establish that they have been installed as separate executable agents.
 
 ## Reconciliation note
-The current hub's default-branch tree contains **9 canonical SKILL.md definitions**: two simulated strategic-advisor skills and seven specialist skills. UX/UI are separately documented design roles. A prior portfolio instruction referred to ten approved GitHub agents; this count is not yet reconciled against the hub's canonical skill files. PIES will not invent or duplicate a tenth agent. Keep it as a registry exception until the owner confirms the intended source.
+The hub (v1.2) contains **10 skill definitions**: 2 advisors, 7 specialists and the proposed `ceo-copilot`. UX/UI are documented design roles without skill files. A prior instruction referred to ten approved GitHub agents; the proposed resolution (10 = 9 + CEO Copilot) is recorded as hub decision D-001 and stays **PENDING** until the owner decides. PIES will not invent or duplicate agents.
 
 ## Role assignment rules
 1. Assign work by project and task, not by giving every agent access to every project.
