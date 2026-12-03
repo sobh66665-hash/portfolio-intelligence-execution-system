@@ -2,10 +2,16 @@
 
 > Other documents link here instead of repeating the connection state. Update **only this file** when the state changes.
 
-**Last updated:** 2026-11-29 (prepared from repository documents; owner to confirm)
+**Last updated:** 2026-12-03
+
+## Governance and autonomy
+- Bounded-autonomy Profiles A–D and the owner-approved work-order model are documented and merged.
+- Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
+- Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
+- Runtime enforcement is not implemented yet.
 
 ## Runtime
-- No PIES runtime, scheduled sync, webhook, database, or executable agent orchestration exists.
+- No PIES runtime, scheduler, webhook, database, or executable agent orchestration exists.
 - Ruflo is **not** installed or activated. It remains an evaluation candidate only.
 
 ## GitHub connection
