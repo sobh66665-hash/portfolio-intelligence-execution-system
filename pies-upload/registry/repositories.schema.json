@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PIES repository registry",
+  "type": "object",
+  "required": ["schema_version", "registry_status", "last_verified_utc", "default_access_mode", "repositories"],
+  "properties": {
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repository_full_name", "default_branch", "visibility", "project_family", "description", "access_mode", "write_authorized", "runtime_connected", "verification"],
+        "properties": {
+          "visibility": {"enum": ["public", "private"]},
+          "access_mode": {"enum": ["read_only"]},
+          "write_authorized": {"const": false},
+          "runtime_connected": {"type": "boolean"},
+          "lifecycle_status": {"enum": ["active_canonical", "reference_after_consolidation", "frozen_reference"]}
+        }
+      }
+    }
+  }
+}
