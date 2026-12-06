@@ -1,7 +1,7 @@
 # PIES Automation Foundation — v0.1
 
-**Status:** Implemented as repository automation on a task branch; awaiting review and merge.  
-**Runtime status:** Governance checks only. No agent scheduler, queue, webhook receiver, database, executor, or persistent connector is activated.  
+**Status:** Governance automation merged to `main`; runtime MVP developed separately on `feat/pies-orchestration-runtime-mvp`.  
+**Runtime status:** A local SQLite queue/scheduler control-plane MVP now exists. It does not connect to agents or execute tools.  
 **Incremental spend:** USD 0 by design.
 
 ## 1. Processes created
@@ -34,7 +34,11 @@ The workflow itself runs:
 
 The second validator checks duplicate repository entries, read-only access flags, explicit runtime state, required policy/architecture guardrails, `.env` ignore patterns, and the workflow's limited scope.
 
-## 4. Next runtime milestones
+## 4. Runtime MVP update
+
+See [ORCHESTRATION-RUNTIME-MVP.md](ORCHESTRATION-RUNTIME-MVP.md). The MVP adds bounded work orders, queueing, idempotency, leases, retries, dead-letter handling, recurring schedule ticks and append-only audit events. It is awaiting review and is not live-connected.
+
+## 5. Next runtime milestones
 
 These are not included in this change:
 1. Work-order data model and persistence (requires schema/database design review).
