@@ -9,15 +9,17 @@
 - Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
 - Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
 - Repository-level governance automation is merged to `main`: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check.
-- Orchestration Runtime MVP is implemented on `feat/pies-orchestration-runtime-mvp`: SQLite work-order/task queue, scoped scheduling, agent-bound leases, bounded retries, dead-letter handling and append-only audit events. It is not yet merged or connected to live agents.
+- Runtime MVP hardening changes are on `feat/pies-orchestration-runtime-mvp`; PR remains unmerged pending CI and security review.
 
 ## Runtime
-- A local SQLite runtime MVP exists; no hosted runtime, authenticated approval service, persistent worker/daemon, webhook, or live agent executor is connected.
-- Scheduler ticks enqueue due tasks only when invoked; no recurring host process is enabled.
+- Local SQLite control-plane MVP supports bounded work orders, queued tasks, idempotency, agent-bound leases, bounded retries, dead-letter handling, schedule ticks and append-only application-level audit events.
+- Task-level authorized paths and operation are persisted and returned in the claim envelope; malformed/empty/traversal paths are rejected.
+- No authenticated owner approval service or authenticated worker identity exists. Approval fields and agent IDs are not proof of identity.
+- No hosted runtime, persistent worker/daemon, webhook, live agent executor or per-tool enforcement is connected. Scheduler ticks enqueue only when explicitly invoked.
 - Ruflo is **not** installed or activated. It remains an evaluation candidate only.
 
 ## GitHub connection
-- Manual, read-only inspection of repository metadata and default-branch trees through the connected GitHub account in an assistant workflow. Not a persistent PIES connection.
+- Manual GitHub operations are performed through the connected account when explicitly requested; this is not a persistent PIES connection.
 - No GitHub App, webhook, OAuth scope change, deploy key, PAT or new credential was created.
 - Only the PIES repository was modified.
 
