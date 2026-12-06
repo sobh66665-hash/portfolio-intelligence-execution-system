@@ -9,6 +9,7 @@
 - Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
 - Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
 - Runtime enforcement is not implemented yet.
+- Repository-level governance automation is implemented on `feat/pies-automation-foundation` and awaits PR review/merge: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check. This does not dispatch agents or provide a PIES runtime.
 
 ## Runtime
 - No PIES runtime, scheduler, webhook, database, or executable agent orchestration exists.
