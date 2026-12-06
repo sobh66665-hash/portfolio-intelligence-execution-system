@@ -1,0 +1,50 @@
+name: PIES Governance & Automation Checks
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+    paths:
+      - "registry/**"
+      - "docs/GOVERNANCE.md"
+      - "docs/architecture/**"
+      - "scripts/**"
+      - "STATUS.md"
+      - ".gitignore"
+      - ".github/workflows/pies-governance.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "registry/**"
+      - "docs/GOVERNANCE.md"
+      - "docs/architecture/**"
+      - "scripts/**"
+      - "STATUS.md"
+      - ".gitignore"
+      - ".github/workflows/pies-governance.yml"
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pies-governance-check
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate registry and automation guardrails
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository registry
+        run: python scripts/validate_registry.py
+      - name: Validate automation governance
+        run: python scripts/validate_automation.py
