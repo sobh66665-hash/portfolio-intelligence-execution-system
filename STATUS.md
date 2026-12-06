@@ -2,23 +2,26 @@
 
 > Other documents link here instead of repeating the connection state. Update **only this file** when the state changes.
 
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-06
 
 ## Governance and autonomy
 - Bounded-autonomy Profiles A–D and the owner-approved work-order model are documented and merged.
 - Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
 - Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
-- Runtime enforcement is not implemented yet.
-- Repository-level governance automation is implemented on `feat/pies-automation-foundation` and awaits PR review/merge: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check. This does not dispatch agents or provide a PIES runtime.
+- Repository-level governance automation is merged to `main`: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check.
+- Runtime MVP hardening changes are on `feat/pies-orchestration-runtime-mvp`; PR remains unmerged pending CI and security review.
 
 ## Runtime
-- No PIES runtime, scheduler, webhook, database, or executable agent orchestration exists.
+- Local SQLite control-plane MVP supports bounded work orders, queued tasks, idempotency, agent-bound leases, bounded retries, dead-letter handling, schedule ticks and append-only application-level audit events.
+- Task-level authorized paths and operation are persisted and returned in the claim envelope; malformed/empty/traversal paths are rejected.
+- No authenticated owner approval service or authenticated worker identity exists. Approval fields and agent IDs are not proof of identity.
+- No hosted runtime, persistent worker/daemon, webhook, live agent executor or per-tool enforcement is connected. Scheduler ticks enqueue only when explicitly invoked.
 - Ruflo is **not** installed or activated. It remains an evaluation candidate only.
 
 ## GitHub connection
-- Manual, read-only inspection of repository metadata and default-branch trees through the connected GitHub account in an assistant workflow. Not a persistent PIES connection.
+- Manual GitHub operations are performed through the connected account when explicitly requested; this is not a persistent PIES connection.
 - No GitHub App, webhook, OAuth scope change, deploy key, PAT or new credential was created.
-- No project repository other than PIES was modified.
+- Only the PIES repository was modified.
 
 ## Lovable
 - Brand Memory Hub is a browser-local prototype (`localStorage`), not a PIES source of truth. Read-only; no integration approved.

@@ -1,0 +1,100 @@
+from datetime import datetime, timedelta, timezone
+import pytest
+from pies_runtime.runtime import PIESRuntime, PolicyDenied
+
+def order(**kw):
+    current = datetime.now(timezone.utc)
+    data = {"id":"wo-test","project_id":"pies","repository":"owner/pies",
+      "agent_id":"test-agent","profile":"B","task_family":"repo-validation",
+      "allowed_paths":["docs/","tests/"],
+      "permitted_operations":["read","write_branch","run_tests"],"environment":"branch",
+      "max_incremental_cost_usd":0,"starts_at":current.isoformat(),
+      "expires_at":(current+timedelta(days=2)).isoformat(),
+      "approved_by":"owner","approval_ref":"approval-test"}
+    data.update(kw)
+    return data
+
+def make_runtime(tmp_path):
+    runtime = PIESRuntime(tmp_path/"db.sqlite")
+    runtime.register_work_order(order())
+    return runtime
+
+def test_enqueue_claim_complete_and_audit_is_append_only(tmp_path):
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-test","repo-validation",{"check":"docs"},"idem-1",["docs/a.md"],"run_tests")
+    assert task["status"] == "queued"
+    assert runtime.enqueue("wo-test","repo-validation",{},"idem-1",["docs/a.md"],"run_tests")["duplicate"]
+    claimed = runtime.claim("test-agent")
+    assert claimed["id"] == task["id"]
+    assert claimed["authorized_paths"] == ["docs/a.md"]
+    assert claimed["authorized_operation"] == "run_tests"
+    assert runtime.complete(task["id"],"test-agent",{"tests":4})["status"] == "succeeded"
+    with runtime.db() as conn, pytest.raises(Exception):
+        conn.execute("UPDATE audit_events SET outcome='tampered'")
+
+def test_scope_spend_and_secret_payload_denied(tmp_path):
+    runtime = make_runtime(tmp_path)
+    with pytest.raises(PolicyDenied):
+        runtime.enqueue("wo-test","repo-validation",{},"p",["../.env"],"run_tests")
+    with pytest.raises(PolicyDenied):
+        runtime.enqueue("wo-test","repo-validation",{"nested":{"api_key":"x"}},"s",["docs/a.md"],"run_tests")
+    with pytest.raises(PolicyDenied):
+        runtime.register_work_order(order(id="paid",max_incremental_cost_usd=1))
+
+def test_agent_and_task_family_bound_to_work_order(tmp_path):
+    runtime = make_runtime(tmp_path)
+    with pytest.raises(PolicyDenied):
+        runtime.enqueue("wo-test","marketing",{},"wrong",["docs/a.md"],"run_tests")
+    runtime.enqueue("wo-test","repo-validation",{},"ok",["docs/a.md"],"run_tests")
+    assert runtime.claim("another-agent") is None
+
+def test_bounded_retry_dead_letters(tmp_path):
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-test","repo-validation",{},"fail",["tests/a.py"],"run_tests",max_attempts=1)
+    runtime.claim("test-agent")
+    assert runtime.fail(task["id"],"test-agent","failure")["status"] == "dead_letter"
+
+def test_schedule_enqueues_due_tasks_only_in_scope(tmp_path):
+    runtime = make_runtime(tmp_path)
+    runtime.add_schedule("wo-test","hourly",3600,"repo-validation",{"kind":"docs"},["docs/a.md"],"run_tests")
+    assert runtime.tick_schedules()["created_count"] == 1
+    assert runtime.tick_schedules()["created_count"] == 0
+    with pytest.raises(PolicyDenied):
+        runtime.add_schedule("wo-test","bad",3600,"repo-validation",{},[],"run_tests")
+
+def test_profile_c_and_production_denied(tmp_path):
+    runtime = PIESRuntime(tmp_path/"db.sqlite")
+    with pytest.raises(PolicyDenied):
+        runtime.register_work_order(order(profile="C"))
+    with pytest.raises(PolicyDenied):
+        runtime.register_work_order(order(id="prod",environment="production"))
+
+@pytest.mark.parametrize("paths",[[],[""],["../secret"],["/etc/passwd"],["docs/../../.env"],["docs\\\\..\\\\.env"]])
+def test_invalid_or_empty_paths_are_denied(tmp_path, paths):
+    runtime = make_runtime(tmp_path)
+    with pytest.raises(PolicyDenied):
+        runtime.enqueue("wo-test","repo-validation",{},"bad-"+str(paths),paths,"run_tests")
+
+def test_fail_rejects_expired_lease(tmp_path):
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-test","repo-validation",{},"expired",["docs/a.md"],"run_tests")
+    runtime.claim("test-agent")
+    with runtime.db() as conn:
+        conn.execute("UPDATE tasks SET lease_expires_at=? WHERE id=?",
+                     ((datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat(),task["id"]))
+    with pytest.raises(PolicyDenied):
+        runtime.fail(task["id"],"test-agent","late failure")
+
+def test_old_database_schema_is_migrated(tmp_path):
+    db = tmp_path/"legacy.sqlite"
+    legacy = PIESRuntime(db)
+    with legacy.db() as conn:
+        conn.execute("INSERT INTO work_orders VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          ("wo","pies","owner/pies","agent","B","family",'["docs/"]','["read"]',
+           "branch",0,datetime.now(timezone.utc).isoformat(),
+           (datetime.now(timezone.utc)+timedelta(days=1)).isoformat(),"owner","ref","active",
+           datetime.now(timezone.utc).isoformat()))
+    reopened = PIESRuntime(db)
+    with reopened.db() as conn:
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(tasks)")}
+    assert "authorized_paths" in columns and "authorized_operation" in columns
