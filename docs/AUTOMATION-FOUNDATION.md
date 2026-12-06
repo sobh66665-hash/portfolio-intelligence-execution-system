@@ -40,12 +40,11 @@ See [ORCHESTRATION-RUNTIME-MVP.md](ORCHESTRATION-RUNTIME-MVP.md). The MVP adds b
 
 ## 5. Next runtime milestones
 
-These are not included in this change:
-1. Work-order data model and persistence (requires schema/database design review).
-2. Policy enforcement middleware for every task and sub-action.
-3. Isolated Profile B executor with repository/path allow-lists.
-4. Queue, idempotency ledger, leases, bounded retries and dead-letter recovery.
-5. Scheduler/orchestration adapter and one zero-cost sandbox pilot.
-6. Runtime negative tests for approval denial, cross-project isolation, expiry, cost, and owner-only agent lifecycle controls.
+The MVP is implemented but not live-connected. Remaining gates:
+1. Authenticated owner approval and a trusted execution host; the current approval fields are operator attestations only.
+2. Isolated Profile B worker adapter with authenticated agent identity and per-tool policy enforcement.
+3. Persistent scheduler/worker process, operational monitoring and safe hold/resume controls.
+4. Negative security tests for concurrent claims, lease expiry, expired work orders, cross-project access, worker spoofing, and owner-only lifecycle authority.
+5. One non-production zero-cost pilot after the above controls pass.
 
-No new database, integration, OAuth scope, secret, permission, or paid service is authorized by this repository automation change.
+No live agent execution, new integration, OAuth scope, secret, permission expansion, production deployment, external communication, or paid service is enabled by this MVP.
