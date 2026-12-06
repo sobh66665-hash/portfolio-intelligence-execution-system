@@ -57,7 +57,7 @@ if workflow_path.is_file():
     for forbidden in ["secrets.", "deploy", "publish", "workflow_run"]:
         if forbidden.casefold() in workflow.casefold():
             errors.append(f"workflow contains forbidden operation/reference: {forbidden}")
-    if "07:00" not in workflow:
+    if "0 7 * * *" not in workflow:
         errors.append("daily check must remain at 07:00 UTC (10:00 Asia/Riyadh)")
 else:
     errors.append("required workflow missing: .github/workflows/pies-governance.yml")
