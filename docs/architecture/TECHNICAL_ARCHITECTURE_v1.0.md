@@ -2,7 +2,7 @@
 
 **Portfolio Intelligence & Execution System**  
 **Date:** 3 December 2026  
-**Status:** Architecture baseline updated for bounded autonomy; runtime implementation not yet enabled  
+**Status:** Architecture baseline; SQLite orchestration control-plane MVP is implemented on a review branch, but no live agent execution is enabled  
 **Operating model:** Central Hub + Hybrid Execution  
 **Portfolio spending ceiling:** USD 200/month, inclusive of existing project costs
 
@@ -133,4 +133,6 @@ The total portfolio ceiling is USD 200/month, including existing subscriptions a
 | Agent silently stopped | Owner-only lifecycle control and audit |
 
 ## 15. Current implementation boundary
-This is a policy and architecture update only. No PIES runtime, scheduler, webhook, database, persistent GitHub App, or executable orchestration has been implemented by this change. Ruflo is not installed or activated. No production service, project database, external communication, paid service, or new credential was created. Runtime enforcement and the first Profile B pilot remain future implementation work.
+A first SQLite-backed control-plane MVP now exists on `feat/pies-orchestration-runtime-mvp`; see [ORCHESTRATION-RUNTIME-MVP.md](../ORCHESTRATION-RUNTIME-MVP.md). It implements bounded Profile B work orders, task queueing, idempotency, agent-bound leases, bounded retries, dead-letter handling, recurring schedule ticks and append-only audit events.
+
+This is not a live agent runtime. There is no authenticated owner approval service, LLM/agent executor, persistent worker or scheduler daemon, webhook/API server, persistent GitHub App, or connected project executor. The scheduler tick enqueues due tasks only when invoked. Ruflo is not installed or activated. No production service, project database, external communication, paid service, or new credential was created. A real Profile B pilot remains gated on authenticated approvals, isolated worker identity, per-tool enforcement and security tests.
