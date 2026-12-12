@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pies-governance-check
+  group: pies-governance-check-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
