@@ -27,7 +27,7 @@
 | Audit Quality & Methodology | Documentation quality, traceability, methodology challenge | `skills/audit-quality-methodology-agent/SKILL.md` |
 | Independent Internal Audit Challenger | Independence, risk coverage, value challenge | `skills/independent-internal-audit-challenger/SKILL.md` |
 
-## Approved design roles
+| Lovable Submission Quality & Credit Efficiency Controller | Pre-send code/prompt quality, semantic duplicate detection, retry safety, credit-intensity review and submission ledger | `council/roles/lovable-submission-quality-credit-efficiency-controller.md` (Hub) | Read-only advisory gate; execution remains with authorized operator |\n\n## Approved design roles
 | Role | Mandate | Mode |
 |---|---|---|
 | UX Designer | User journeys, interaction patterns, wireframes, usability review | Read-only recommendations |
@@ -36,7 +36,7 @@
 The hub registry documents UX/UI as approved council roles but does not establish that they have been installed as separate executable agents.
 
 ## Reconciliation note
-The hub (v1.2) contains **10 skill definitions**: 2 advisors, 7 specialists and the proposed `ceo-copilot`. UX/UI are documented design roles without skill files. A prior instruction referred to ten approved GitHub agents; the proposed resolution (10 = 9 + CEO Copilot) is recorded as hub decision D-001 and stays **PENDING** until the owner decides. PIES will not invent or duplicate agents.
+The hub contains **11 skill definitions** after adding the Lovable Submission Quality & Credit Efficiency Controller: 2 advisors, 8 specialists and the proposed `ceo-copilot`. UX/UI are documented design roles without skill files. A prior instruction referred to ten approved GitHub agents; the proposed resolution (10 = 9 + CEO Copilot) is recorded as hub decision D-001 and stays **PENDING** until the owner decides. PIES will not invent or duplicate agents.
 
 ## Role assignment rules
 1. Assign work by project and task, not by giving every agent access to every project.
