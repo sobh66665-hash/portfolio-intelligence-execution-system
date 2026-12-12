@@ -42,8 +42,8 @@ status = read_text("STATUS.md")
 ignore = read_text(".gitignore")
 checks = [
  ("governance", governance, ["Profile A", "Profile B", "Profile C", "Profile D", "work-order", "stop, disable, delete"]),
- ("architecture", architecture, ["project isolation", "Cost Ledger", "Approval Service", "USD 200/month"]),
- ("status", status, ["Runtime", "not yet merged"]),
+ ("architecture", architecture, ["project data and memory isolated by default", "Cost Ledger", "policy/approval gate", "USD 200/month"]),
+ ("status", status, ["Runtime", "PR remains unmerged"]),
  (".gitignore", ignore, [".env", ".env.*", "!.env.example"]),
 ]
 for label, content, required in checks:
