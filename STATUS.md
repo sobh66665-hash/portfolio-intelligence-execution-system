@@ -9,16 +9,16 @@
 - Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
 - Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
 - Runtime enforcement is not implemented yet.
-- Repository-level governance automation is implemented on `feat/pies-automation-foundation` and awaits PR review/merge: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check. This does not dispatch agents or provide a PIES runtime.
+- Repository-level governance automation is merged to `main`: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check. It does not dispatch agents.
 
 ## Runtime
-- No PIES runtime, scheduler, webhook, database, or executable agent orchestration exists.
+- A local SQLite control-plane MVP is under review on `feat/pies-orchestration-runtime-mvp` (Draft PR #5); it is not merged or connected to agents.
 - Ruflo is **not** installed or activated. It remains an evaluation candidate only.
 
 ## GitHub connection
-- Manual, read-only inspection of repository metadata and default-branch trees through the connected GitHub account in an assistant workflow. Not a persistent PIES connection.
+- GitHub operations in this workspace are manually initiated through the connected account; this is not a persistent PIES connection.
 - No GitHub App, webhook, OAuth scope change, deploy key, PAT or new credential was created.
-- No project repository other than PIES was modified.
+- Repository registry entries remain read-only by default; no persistent write authorization or runtime connection is granted by this inventory.
 
 ## Lovable
 - Brand Memory Hub is a browser-local prototype (`localStorage`), not a PIES source of truth. Read-only; no integration approved.
