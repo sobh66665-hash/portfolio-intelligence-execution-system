@@ -1,175 +1,175 @@
 {
   "schema_version": "1.0",
   "registry_status": "initial_read_only_inventory",
-  "last_verified_utc": "2026-11-18",
+  "last_verified_utc": "2026-12-12",
   "default_access_mode": "read_only",
   "sync_mode": "manual_pull_until_runtime_sync_is_approved",
   "repositories": [
     {
       "repository_full_name": "sobh66665-hash/i-skills-agents-hub-",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "portfolio-council",
       "description": "canonical advisory-skill hub",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/ruflo",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "orchestration-research",
       "description": "user-owned Ruflo reference repository; README-only snapshot",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/loqta-restaurant-growth-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "loqta",
       "description": "canonical Loqta shared lead processing/search repository for restaurant and fashion sectors; separate sector data and qualification rules",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "active_canonical",
       "canonical_location": "main"
     },
     {
       "repository_full_name": "sobh66665-hash/loqta-fashion-lead-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "fashion-leads",
       "description": "source reference and rollback copy for fashion data/qualification rules consolidated into loqta-restaurant-growth-agent",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "reference_after_consolidation",
       "canonical_location": "sobh66665-hash/loqta-restaurant-growth-agent/data/leads/fashion.csv"
     },
     {
       "repository_full_name": "sobh66665-hash/saudi-career-outreach-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "career",
       "description": "career research and outreach drafting agent",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/freelance-services-growth-ageNt",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "freelance",
       "description": "freelance services growth agent",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-product-technical-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "khdm",
       "description": "product and technical advisory agent",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-investor-dealflow-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "khdm",
       "description": "source reference for Investor & Dealflow module; consolidated documentation in khdm-linkedin-growth-agent/modules/investor-dealflow",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "reference_after_consolidation",
       "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/investor-dealflow/"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-linkedin-growth-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "khdm",
       "description": "canonical Khdm Growth repository: Investor & Dealflow, LinkedIn Growth, Course Marketing, and shared draft-only content skills",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "active_canonical",
       "canonical_location": "main"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-course-marketing-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "khdm",
       "description": "source reference for Course Marketing module; consolidated documentation in khdm-linkedin-growth-agent/modules/course-marketing",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "reference_after_consolidation",
       "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/course-marketing/"
     },
     {
       "repository_full_name": "sobh66665-hash/cfo-insight-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "cfo-insight",
       "description": "CFO Insight agent repository",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/cfo-insight-2",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "cfo-insight",
       "description": "frozen reference archive after reusable draft-only LinkedIn content skills migrated into Khdm Growth; original ZIP retained",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "frozen_reference",
       "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/shared-content-engine/"
     },
     {
       "repository_full_name": "sobh66665-hash/cfo-insight-website",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "cfo-insight",
       "description": "CFO Insight website/application repository",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/brand-memory-recall-agent",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "brand-memory",
       "description": "frozen reference archive; canonical specifications migrated to PIES docs/brand-memory",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "ZIP contents inspected; six specification/data files migrated and verified in PIES; original ZIP retained",
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
       "lifecycle_status": "frozen_reference",
       "canonical_location": "portfolio-intelligence-execution-system/docs/brand-memory/"
     },
@@ -182,18 +182,18 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     },
     {
       "repository_full_name": "sobh66665-hash/portfolio-intelligence-execution-system",
       "default_branch": "main",
-      "visibility": "private",
+      "visibility": "public",
       "project_family": "pies",
       "description": "central portfolio control-plane repository",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected"
+      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     }
   ]
 }
