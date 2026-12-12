@@ -35,7 +35,7 @@ Coordinate the existing advisory council and project agents across the portfolio
 |---|---|---|
 | Portfolio allocation | CEO Copilot | Buffett-style advisor, risk/controls |
 | Product strategy and customer validation | Customer Journey Research | Bezos-style advisor, UX, Service Design |
-| Product interface and flows | UX Designer / UI Designer | Customer Journey Research, Service Design |
+| Lovable code/prompt pre-send review, duplicate prevention, retry safety and credit efficiency | Lovable Submission Quality & Credit Efficiency Controller | Engineering, QA, Capital Allocation Advisor, UX/UI reviewer |\n| Product interface and flows | UX Designer / UI Designer | Customer Journey Research, Service Design |
 | Loqta restaurant growth | Loqta project agent | Customer Journey Research, risk/controls |
 | Fashion lead generation | Fashion lead agent | Growth review; no external outreach without approval |
 | CFO Insight product / audit library | CFO project agent | Internal Audit & GRC, External Audit, Audit Quality, UX/UI |
@@ -45,7 +45,7 @@ Coordinate the existing advisory council and project agents across the portfolio
 
 ## 5. Execution boundaries
 - Repository connections start read-only.
-- No source edits, branches, pull requests, workflow runs, deployment, publishing, outreach, purchases, or permission changes under this coordination setup.
+- No source edits, branches, pull requests, workflow runs, deployment, publishing, outreach, purchases, or permission changes under this coordination setup, except where a separate active owner delegation explicitly permits a narrowly scoped action.\n- Every Lovable submission must pass the Hub's pre-send quality/credit gate. Detect semantic duplicates; do not resubmit on timeout until the original status is checked. Consolidate overlapping drafts and cancel only safely cancellable duplicate drafts/queued items; never delete source code or completed work.\n- Use verified balance/usage data only; mark unavailable balances UNKNOWN, avoid repeated balance checks, and enforce the owner-approved per-project daily credit cap. Never invent numeric estimates, purchase credits or bypass platform limits.
 - Existing agents may not be triggered remotely until a supported runtime integration and exact scopes are reviewed and approved.
 - No cross-project memory by default.
 - Do not read .env files or secret values.
