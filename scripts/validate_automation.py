@@ -43,7 +43,7 @@ ignore = read_text(".gitignore")
 checks = [
  ("governance", governance, ["Profile A", "Profile B", "Profile C", "Profile D", "work-order", "stop, disable, delete"]),
  ("architecture", architecture, ["project isolation", "Cost Ledger", "Approval Service", "USD 200/month"]),
- ("status", status, ["Runtime", "not implemented"]),
+ ("status", status, ["Runtime", "not yet merged"]),
  (".gitignore", ignore, [".env", ".env.*", "!.env.example"]),
 ]
 for label, content, required in checks:

@@ -8,6 +8,9 @@ secrets/
 .credentials/
 
 # Dependencies and local runtime
+.pies/
+*.sqlite
+*.sqlite3
 node_modules/
 .venv/
 venv/

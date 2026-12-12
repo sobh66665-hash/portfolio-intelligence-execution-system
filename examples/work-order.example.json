@@ -1,0 +1,16 @@
+{
+  "id": "WO-REPLACE-ME",
+  "project_id": "pies",
+  "repository": "owner/repository",
+  "agent_id": "agent-id",
+  "profile": "B",
+  "task_family": "repo-validation",
+  "allowed_paths": ["docs/", "tests/"],
+  "permitted_operations": ["read", "write_branch", "run_tests"],
+  "environment": "branch",
+  "max_incremental_cost_usd": 0,
+  "starts_at": "2026-12-06T00:00:00+00:00",
+  "expires_at": "2026-12-13T00:00:00+00:00",
+  "approved_by": "OWNER-ATTESTATION-REQUIRED",
+  "approval_ref": "OWNER-APPROVAL-REFERENCE-REQUIRED"
+}

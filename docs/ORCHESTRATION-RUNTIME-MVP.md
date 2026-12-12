@@ -1,0 +1,30 @@
+# PIES Orchestration Runtime MVP — v0.1.1 hardening update
+
+**Implementation:** `pies_runtime` on `feat/pies-orchestration-runtime-mvp`  
+**Storage:** SQLite; no external database or service  
+**Incremental service spend:** USD 0  
+**Status:** Hardened local control-plane MVP; still not production-ready and not live-connected.
+
+## Fixes in this revision
+- Each queued task now persists its exact authorized paths and operation; the claim envelope returns these constraints to a future worker.
+- Empty, malformed, absolute, backslash-based and traversal paths are rejected.
+- Queue claims and schedule ticks acquire an immediate SQLite write transaction to serialize competing local workers.
+- Failure transitions now reject expired leases, matching completion behavior.
+- Completion/failure transitions use conditional updates and re-check lease ownership.
+- Existing MVP databases receive additive schema migration for task-level authorization fields.
+- Work-order registration and health output explicitly disclose that approval identity is not authenticated.
+
+## Still intentionally unresolved
+- `approved_by` and `approval_ref` remain operator-supplied assertions. No cryptographic or account-authenticated owner approval exists. The CLI must remain local and trusted; do not expose it as a network service.
+- Worker identity is still a caller-supplied agent ID. There is no authenticated worker adapter or per-tool policy enforcement.
+- SQLite triggers prevent ordinary application-level audit edits, not tampering by a host/database administrator.
+- No persistent scheduler daemon, executor, webhook/API, external integration, secret, deployment, notification or paid service is enabled.
+
+## Verification
+Run `python -m pip install -e .`, `python -m pip install pytest`, then `python -m pytest -q`.
+
+## Remaining security gates
+1. Integrate an authenticated owner identity and approval service using an explicitly approved identity provider/host.
+2. Authenticate worker identities and enforce work-order constraints before every tool call.
+3. Add multi-process race, lease-expiry, expired-work-order, cross-project and worker-spoofing tests.
+4. Only after those gates pass, run one isolated, zero-cost, non-production pilot.
