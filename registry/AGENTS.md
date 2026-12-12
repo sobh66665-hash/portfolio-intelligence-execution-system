@@ -34,6 +34,7 @@
 |---|---|---|
 | UX Designer | User journeys, interaction patterns, wireframes, usability review | Read-only recommendations |
 | UI Designer | Screens, visual system, responsive behavior, RTL/LTR review | Read-only recommendations |
+| Product Interface & Visual Design Reviewer | Visual identity, interface quality, Arabic/RTL, accessibility and responsive review; complements UX/UI, journey research and service design | `council/roles/product-interface-visual-design-reviewer.md` (Hub) | Read-only recommendations |
 
 The hub registry documents UX/UI as approved council roles but does not establish that they have been installed as separate executable agents.
 
