@@ -27,7 +27,9 @@
 | Audit Quality & Methodology | Documentation quality, traceability, methodology challenge | `skills/audit-quality-methodology-agent/SKILL.md` |
 | Independent Internal Audit Challenger | Independence, risk coverage, value challenge | `skills/independent-internal-audit-challenger/SKILL.md` |
 
-| Lovable Submission Quality & Credit Efficiency Controller | Pre-send code/prompt quality, semantic duplicate detection, retry safety, credit-intensity review and submission ledger | `council/roles/lovable-submission-quality-credit-efficiency-controller.md` (Hub) | Read-only advisory gate; execution remains with authorized operator |\n\n## Approved design roles
+| Lovable Submission Quality & Credit Efficiency Controller | Pre-send code/prompt quality, semantic duplicate detection, retry safety, credit-intensity review and submission ledger | `council/roles/lovable-submission-quality-credit-efficiency-controller.md` (Hub) | Read-only advisory gate; execution remains with authorized operator |
+
+## Approved design roles
 | Role | Mandate | Mode |
 |---|---|---|
 | UX Designer | User journeys, interaction patterns, wireframes, usability review | Read-only recommendations |
