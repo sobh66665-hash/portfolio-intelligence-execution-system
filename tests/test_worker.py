@@ -1,0 +1,60 @@
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import pytest
+
+from pies_runtime.runtime import PIESRuntime, PolicyDenied
+from pies_runtime.worker import LocalWorker, audit_authorized_files
+
+
+def make_runtime(tmp_path):
+    runtime = PIESRuntime(tmp_path / "runtime.sqlite3")
+    now = datetime.now(timezone.utc)
+    runtime.register_work_order({
+        "id": "wo-worker", "project_id": "pilot", "repository": "owner/repo",
+        "agent_id": "docs-auditor", "profile": "B", "task_family": "repo-validation",
+        "allowed_paths": ["docs/"], "permitted_operations": ["read"],
+        "environment": "sandbox", "max_incremental_cost_usd": 0,
+        "starts_at": now.isoformat(),
+        "expires_at": (now + timedelta(hours=2)).isoformat(),
+        "approved_by": "local-pilot", "approval_ref": "unverified-local-pilot"
+    })
+    return runtime
+
+
+def test_worker_claims_executes_and_completes_read_only_task(tmp_path):
+    root = tmp_path / "repo"
+    (root / "docs").mkdir(parents=True)
+    (root / "docs" / "guide.md").write_text("# Guide\n", encoding="utf-8")
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-worker", "repo-validation",
+        {"checks": ["docs/guide.md"]}, "worker-1", ["docs/guide.md"], "read")
+    worker = LocalWorker(runtime, "docs-auditor", root)
+    output = worker.run_once()
+    assert output["status"] == "succeeded"
+    assert output["result"]["files_checked"] == ["docs/guide.md"]
+    assert output["result"]["read_only"] is True
+    assert runtime.task(task["id"])["status"] == "succeeded"
+    assert worker.run_once()["status"] == "idle"
+
+
+def test_worker_rejects_payload_path_outside_authorized_task_paths(tmp_path):
+    root = tmp_path / "repo"
+    (root / "docs").mkdir(parents=True)
+    (root / "private.txt").write_text("private", encoding="utf-8")
+    runtime = make_runtime(tmp_path)
+    runtime.enqueue("wo-worker", "repo-validation",
+        {"checks": ["private.txt"]}, "worker-2", ["docs/guide.md"], "read")
+    worker = LocalWorker(runtime, "docs-auditor", root)
+    output = worker.run_once()
+    assert output["status"] == "dead_letter"
+    assert "outside the task authorization" in output["error"]
+
+
+def test_worker_rejects_path_traversal_even_if_payload_is_tampered(tmp_path):
+    root = tmp_path / "repo"
+    root.mkdir()
+    task = {"agent_id": "docs-auditor", "task_family": "repo-validation",
+            "authorized_paths": ["docs/../secret.txt"],
+            "payload": {"checks": ["docs/../secret.txt"]}}
+    with pytest.raises(PolicyDenied):
+        audit_authorized_files(task, root)
