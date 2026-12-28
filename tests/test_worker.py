@@ -27,7 +27,7 @@ def test_worker_claims_executes_and_completes_read_only_task(tmp_path):
     (root / "docs" / "guide.md").write_text("# Guide\n", encoding="utf-8")
     runtime = make_runtime(tmp_path)
     task = runtime.enqueue("wo-worker", "repo-validation",
-        {"checks": ["docs/guide.md"]}, "worker-1", ["docs/guide.md"], "read")
+        {"checks": ["docs/guide.md"]}, "worker-1", ["docs/guide.md"], "read", max_attempts=1)
     worker = LocalWorker(runtime, "docs-auditor", root)
     output = worker.run_once()
     assert output["status"] == "succeeded"
