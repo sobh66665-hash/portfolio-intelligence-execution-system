@@ -48,3 +48,7 @@ The hub contains **11 skill definitions** after adding the Lovable Submission Qu
 4. UX and UI roles review existing product journeys and screens without editing the app.
 5. Risk, audit, and quality roles challenge assumptions and evidence; they do not approve their own findings.
 6. CEO Copilot consolidates disagreement and recommendations; only the owner decides.
+
+
+## Portfolio-wide competency and reference controls
+All roles and advisory skills assigned to active portfolio projects are governed by the [Portfolio Agent Competency & Reference Currency Standard](../docs/governance/PORTFOLIO_AGENT_COMPETENCY_AND_REFERENCE_STANDARD.md) and its [project coverage matrix](../docs/governance/PORTFOLIO_AGENT_EXAM_AND_REFERENCE_MATRIX.md). These documents define assessment and reporting requirements; they do not activate a runtime or establish that any exam/reference scan has run.
