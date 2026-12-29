@@ -39,7 +39,7 @@
 The hub registry documents UX/UI as approved council roles but does not establish that they have been installed as separate executable agents.
 
 ## Reconciliation note
-The hub contains **11 skill definitions** after adding the Lovable Submission Quality & Credit Efficiency Controller: 2 advisors, 8 specialists and the proposed `ceo-copilot`. UX/UI are documented design roles without skill files. A prior instruction referred to ten approved GitHub agents; the proposed resolution (10 = 9 + CEO Copilot) is recorded as hub decision D-001 and stays **PENDING** until the owner decides. PIES will not invent or duplicate agents.
+The current skills directory contains **14 skill folders**: the 2 strategic advisors, CEO Copilot (proposed), specialist skills, Lovable submission controller, Portfolio Task Dispatcher and Task Outcome Controller. This count is a directory inventory, not a count of installed or independently executing agents. UX/UI remain documented design roles unless their installation/runtime is separately evidenced.
 
 ## Role assignment rules
 1. Assign work by project and task, not by giving every agent access to every project.
@@ -52,3 +52,11 @@ The hub contains **11 skill definitions** after adding the Lovable Submission Qu
 
 ## Portfolio-wide competency and reference controls
 All roles and advisory skills assigned to active portfolio projects are governed by the [Portfolio Agent Competency & Reference Currency Standard](../docs/governance/PORTFOLIO_AGENT_COMPETENCY_AND_REFERENCE_STANDARD.md) and its [project coverage matrix](../docs/governance/PORTFOLIO_AGENT_EXAM_AND_REFERENCE_MATRIX.md). These documents define assessment and reporting requirements; they do not activate a runtime or establish that any exam/reference scan has run.
+
+
+## Mandatory role charter, reference and KPI governance
+- Portfolio-wide operating standard: [PORTFOLIO_AGENT_REFERENCE_AND_KPI_OPERATING_SYSTEM.md](../docs/governance/PORTFOLIO_AGENT_REFERENCE_AND_KPI_OPERATING_SYSTEM.md)
+- Skill-by-skill Hub charters: [SHARED_SKILL_CHARTERS_REFERENCES_KPIS.md](https://github.com/sobh66665-hash/i-skills-agents-hub-/blob/main/governance/SHARED_SKILL_CHARTERS_REFERENCES_KPIS.md)
+- San3a 21-role charters and handoffs: [ROLE_CHARTERS_IO_AND_KPI.md](https://github.com/sobh66665-hash/san3a-platform/blob/main/governance/roles/ROLE_CHARTERS_IO_AND_KPI.md)
+- Project-specific charters and source packs are stored in each applicable agent repository under governance/.
+- All documented and inactive roles remain in the reference register; performance grading requires actual assigned work and evidence. Weekly reference currency checks remain required even when a role is not assigned work.
