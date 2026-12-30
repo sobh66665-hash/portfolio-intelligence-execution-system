@@ -174,6 +174,10 @@ class PIESRuntime:
                 raise PolicyDenied("operation outside work order")
             self.validate_paths(paths, json.loads(order["allowed_paths"]))
             old = conn.execute("SELECT id,status FROM tasks WHERE idempotency_key=?", (scoped_key,)).fetchone()
+            if not old:
+                old = conn.execute(
+                    "SELECT id,status FROM tasks WHERE idempotency_key=? AND work_order_id=?", (key, wo)
+                ).fetchone()
             if old:
                 return {"id": old["id"], "status": old["status"], "duplicate": True}
             task_id, created = str(uuid.uuid4()), stamp()
