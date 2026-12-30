@@ -43,7 +43,7 @@ def test_worker_rejects_payload_path_outside_authorized_task_paths(tmp_path):
     (root / "private.txt").write_text("private", encoding="utf-8")
     runtime = make_runtime(tmp_path)
     runtime.enqueue("wo-worker", "repo-validation",
-        {"checks": ["private.txt"]}, "worker-2", ["docs/guide.md"], "read")
+        {"checks": ["private.txt"]}, "docs-auditor", ["docs/guide.md"], "read")
     worker = LocalWorker(runtime, "docs-auditor", root)
     output = worker.run_once()
     assert output["status"] == "dead_letter"
