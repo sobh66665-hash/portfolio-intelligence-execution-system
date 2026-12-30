@@ -53,7 +53,7 @@ def build_report(items, as_of):
       "record_count":len(items),
       "metrics":{
         "on_time_accepted_delivery":metric(safe_ratio(len(on_time),len(due)),len(on_time),len(due)),
-        "first_pass_acceptance":metric(safe_ratio(len(first_pass),len(accepted)),len(first_pass),len(accepted)),
+        "first_pass_acceptance":metric(safe_ratio(len(first_pass),len(reviewed)),len(first_pass),len(reviewed)),
         "evidence_completeness":metric(safe_ratio(present,required),present,required),
         "handover_ack_latency_median_minutes":metric(median(latencies) if latencies else None,len(latencies),len(handoffs),"minutes"),
         "rework_rate":metric(safe_ratio(sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),
