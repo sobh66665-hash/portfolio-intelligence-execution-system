@@ -7,9 +7,21 @@ from pathlib import Path
 from .runtime import PolicyDenied
 
 
+def _validate_relative_path(value):
+    if not isinstance(value, str) or not value or "\\" in value or value.startswith("/"):
+        raise PolicyDenied("authorized paths must be non-empty relative POSIX paths")
+    parts = value.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        raise PolicyDenied("path traversal or non-canonical path is not authorized")
+    return value
+
+
 def audit_authorized_files(task, project_root):
     root = Path(project_root).resolve()
-    authorized = set(task.get("authorized_paths") or [])
+    raw_authorized = task.get("authorized_paths") or []
+    if not isinstance(raw_authorized, list):
+        raise PolicyDenied("authorized_paths must be a list")
+    authorized = {_validate_relative_path(item) for item in raw_authorized}
     requested = task.get("payload", {}).get("checks", list(authorized))
     if not isinstance(requested, list) or not requested:
         raise PolicyDenied("payload.checks must be a non-empty list")
@@ -18,6 +30,7 @@ def audit_authorized_files(task, project_root):
 
     checked, missing, empty = [], [], []
     for relative in requested:
+        _validate_relative_path(relative)
         candidate = (root / relative).resolve()
         try:
             candidate.relative_to(root)
