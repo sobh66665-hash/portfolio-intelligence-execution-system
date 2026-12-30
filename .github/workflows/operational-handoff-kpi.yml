@@ -1,0 +1,33 @@
+name: PIES Operational Handover & KPI Contract
+on:
+  push:
+    branches: [main, "ops/**", "feat/**", "fix/**"]
+    paths:
+      - "scripts/validate_work_item.py"
+      - "tests/test_work_item_validation.py"
+      - "docs/governance/HANDOFF_TIME_KPI_EXECUTION_STANDARD.md"
+      - ".github/workflows/operational-handoff-kpi.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/validate_work_item.py"
+      - "tests/test_work_item_validation.py"
+      - "docs/governance/HANDOFF_TIME_KPI_EXECUTION_STANDARD.md"
+      - ".github/workflows/operational-handoff-kpi.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pies-handoff-kpi-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate handover and KPI contracts
+        run: python -m unittest tests.test_work_item_validation -v
