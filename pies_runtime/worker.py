@@ -60,7 +60,7 @@ class LocalWorker:
         self.runtime = runtime
         self.agent_id = agent_id
         self.project_root = Path(project_root).resolve()
-        self.handlers = handlers or {"repo-validation": audit_authorized_files}
+        self.handlers = {"repo-validation": audit_authorized_files} if handlers is None else handlers
 
     def run_once(self):
         task = self.runtime.claim(self.agent_id)
@@ -69,6 +69,9 @@ class LocalWorker:
         if task["agent_id"] != self.agent_id:
             self.runtime.fail(task["id"], self.agent_id, "agent identity mismatch")
             return {"status": "denied", "task_id": task["id"]}
+        if task.get("authorized_operation") != "read":
+            failed = self.runtime.fail(task["id"], self.agent_id, "read-only worker refuses non-read operation")
+            return {"status": failed["status"], "task_id": task["id"], "error": "read-only worker refuses non-read operation"}
         handler = self.handlers.get(task["task_family"])
         if handler is None:
             result = self.runtime.fail(task["id"], self.agent_id, "no handler for task family")
