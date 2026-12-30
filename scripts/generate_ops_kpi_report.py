@@ -16,6 +16,10 @@ def parse_ts(value):
         return None
 
 
+def safe_ratio(numerator, denominator):
+    return numerator / denominator if denominator else None
+
+
 def metric(value, numerator, denominator, unit="ratio", note=None):
     if denominator == 0 or denominator is None:
         return {"status":"NOT_MEASURED","value":None,"numerator":numerator,"denominator":denominator,"unit":unit,"note":note or "No eligible records."}
@@ -44,11 +48,11 @@ def build_report(items, as_of):
       "as_of":as_of.isoformat(),
       "record_count":len(items),
       "metrics":{
-        "on_time_accepted_delivery":metric(len(on_time)/len(due),len(on_time),len(due)),
-        "first_pass_acceptance":metric(len(first_pass)/len(accepted),len(first_pass),len(accepted)),
-        "evidence_completeness":metric(present/required,present,required),
+        "on_time_accepted_delivery":metric(safe_ratio(len(on_time),len(due)),len(on_time),len(due)),
+        "first_pass_acceptance":metric(safe_ratio(len(first_pass),len(accepted)),len(first_pass),len(accepted)),
+        "evidence_completeness":metric(safe_ratio(present,required),present,required),
         "handover_ack_latency_median_minutes":metric(sorted(latencies)[len(latencies)//2] if latencies else None,len(latencies),len(handoffs),"minutes"),
-        "rework_rate":metric(sum(1 for x in reviewed if int(x.get("rework_count",0))>0)/len(reviewed),sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),
+        "rework_rate":metric(safe_ratio(sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),
         "timebox_variance_average_minutes":metric(mean(variances) if variances else None,len(variances),len(variances),"minutes"),
         "blocker_age_max_hours":metric(max(blocker_ages) if blocker_ages else None,len(blocker_ages),len(blocker_ages),"hours"),
         "cost_per_accepted_deliverable":cost_metric
