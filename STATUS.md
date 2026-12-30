@@ -9,7 +9,7 @@
 - Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
 - Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
 - Repository-level governance automation is merged to `main`: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check.
-- Runtime MVP hardening changes are on `feat/pies-orchestration-runtime-mvp`; PR #5 remains a draft and unmerged. CI passed 17 tests at the previous hardening SHA; the latest v0.1.2 run is queued. No independent security review is recorded.
+- Runtime MVP hardening changes are on `feat/pies-orchestration-runtime-mvp`; PR #5 remains a draft and unmerged. GitHub Actions run #24 passed all 23 tests on the latest runtime code commit. PR #5 remains unmerged and draft; no independent security review is recorded.
 
 ## Runtime
 - Local SQLite control-plane MVP supports bounded work orders, queued tasks, idempotency, agent-bound leases, bounded retries, dead-letter handling, schedule ticks and append-only application-level audit events.
