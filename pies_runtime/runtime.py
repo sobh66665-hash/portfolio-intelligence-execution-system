@@ -112,7 +112,7 @@ class PIESRuntime:
         for path in paths:
             if not isinstance(path, str) or not path.strip():
                 raise PolicyDenied("path entries must be non-empty strings")
-            if "\\\\" in path or path.startswith("/") or "\x00" in path:
+            if "\\" in path or path.startswith("/") or "\x00" in path:
                 raise PolicyDenied(f"invalid path: {path!r}")
             parsed = PurePosixPath(path)
             if any(part in ("..", ".") for part in parsed.parts):
@@ -154,6 +154,8 @@ class PIESRuntime:
         return {"id": data["id"], "status": "active", "profile": "B", "identity_verified": False}
 
     def enqueue(self, wo, family, payload, key, paths, operation, actor="dispatcher", max_attempts=3):
+        if not isinstance(payload, dict):
+            raise PolicyDenied("task payload must be a JSON object")
         reject_sensitive(payload)
         if not isinstance(key, str) or not key.strip():
             raise PolicyDenied("idempotency key required")
@@ -185,6 +187,8 @@ class PIESRuntime:
             return {"id": task_id, "status": "queued", "duplicate": False}
 
     def add_schedule(self, wo, sid, interval, family, payload, paths, operation, first_run_at=None):
+        if not isinstance(payload, dict):
+            raise PolicyDenied("schedule payload must be a JSON object")
         reject_sensitive(payload)
         if not 3600 <= interval <= 30 * 86400:
             raise PolicyDenied("schedule interval must be 1h..30d")
