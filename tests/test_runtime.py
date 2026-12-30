@@ -110,3 +110,37 @@ def test_schedule_rejects_non_object_payload(tmp_path):
     runtime = make_runtime(tmp_path)
     with pytest.raises(PolicyDenied, match="payload must be a JSON object"):
         runtime.add_schedule("wo-test", "bad-payload", 3600, "repo-validation", "not-an-object", ["docs/a.md"], "read")
+
+
+def test_expired_work_order_cannot_dispatch_queued_task(tmp_path):
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-test", "repo-validation", {}, "expired-order", ["docs/a.md"], "read")
+    with runtime.db() as conn:
+        conn.execute("UPDATE work_orders SET expires_at=? WHERE id=?",
+                     ((datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat(), "wo-test"))
+    assert runtime.claim("test-agent") is None
+    assert runtime.task(task["id"])["status"] == "queued"
+
+
+def test_cross_project_task_is_only_claimable_by_its_bound_agent(tmp_path):
+    runtime = make_runtime(tmp_path)
+    other = order(id="wo-other", project_id="other-project", agent_id="other-agent")
+    runtime.register_work_order(other)
+    task = runtime.enqueue("wo-other", "repo-validation", {}, "other-project-task", ["docs/other.md"], "read")
+    assert runtime.claim("test-agent") is None
+    claimed = runtime.claim("other-agent")
+    assert claimed["id"] == task["id"]
+    assert claimed["project_id"] == "other-project"
+
+
+def test_concurrent_claimers_cannot_claim_the_same_task(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-test", "repo-validation", {}, "one-task-many-claimers",
+                           ["docs/a.md"], "read")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda _: runtime.claim("test-agent"), range(8)))
+    claimed = [result for result in results if result is not None]
+    assert len(claimed) == 1
+    assert claimed[0]["id"] == task["id"]
