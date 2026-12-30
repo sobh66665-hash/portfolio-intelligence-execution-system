@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import multiprocessing
 import pytest
 from pies_runtime.runtime import PIESRuntime, PolicyDenied
 
@@ -144,3 +145,29 @@ def test_concurrent_claimers_cannot_claim_the_same_task(tmp_path):
     claimed = [result for result in results if result is not None]
     assert len(claimed) == 1
     assert claimed[0]["id"] == task["id"]
+
+
+
+def _claim_in_process(db_path, agent_id, results):
+    results.put(PIESRuntime(db_path).claim(agent_id))
+
+
+def test_multiprocess_claimers_cannot_claim_the_same_task(tmp_path):
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-test", "repo-validation", {}, "one-task-many-processes",
+                           ["docs/a.md"], "read")
+    context = multiprocessing.get_context("spawn")
+    results = context.Queue()
+    processes = [
+        context.Process(target=_claim_in_process, args=(runtime.db_path, "test-agent", results))
+        for _ in range(4)
+    ]
+    for process in processes:
+        process.start()
+    for process in processes:
+        process.join(timeout=15)
+        assert process.exitcode == 0
+    claimed = [results.get(timeout=5) for _ in processes]
+    nonempty = [result for result in claimed if result is not None]
+    assert len(nonempty) == 1
+    assert nonempty[0]["id"] == task["id"]
