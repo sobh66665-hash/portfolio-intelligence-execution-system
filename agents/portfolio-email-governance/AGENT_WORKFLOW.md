@@ -33,3 +33,28 @@ For each active project report: campaign IDs, owner, purpose, audience readiness
 
 ## Stop and escalation conditions
 Block the campaign if consent/provenance, suppression, sender identity, exact approval, test evidence, or event reconciliation is missing. Escalate privacy/security incidents, complaints, unauthorized contact, misleading claims, and any proposed cross-project audience use. Record facts and evidence; do not infer intent.
+
+
+## Seasonal and month-boundary governance triggers
+
+PIES checks the portfolio's rolling 90-day occasion calendar daily and creates internal work items for each active project's agent. PIES coordinates and reports; it does not create external recipient lists, approve campaigns, schedule messages, or send.
+
+### Portfolio trigger schedule
+- Month opening (days 1–3): request each project agent's monthly-opening campaign concept, eligible audience, draft status, and KPI proposal.
+- Month closing (last 5 calendar days): request evidence-based recap drafts and next-month priorities. Require real denominators and mark unavailable data explicitly.
+- Public holidays, religious occasions, and seasonal events: maintain a jurisdiction-specific calendar per project using official sources. Do not apply one country's holidays to every project. Lunar dates remain provisional until authoritative confirmation.
+- Quarter/year end and business deadlines: create content-planning reminders only after the applicable market and official deadline source are verified.
+
+### Coordination timeline
+- T-30/T-21: open occasion record, confirm jurisdiction/source/date confidence, assign project owner.
+- T-21/T-14: collect objective, audience eligibility/consent, and campaign concept.
+- T-14/T-7: check draft readiness, claim evidence, privacy, suppression, and links.
+- T-7/T-3: report gaps and request remediation from the owning project agent.
+- T-2/T-1: verify exact-copy approval; otherwise mark BLOCKED — APPROVAL REQUIRED.
+- T+1/T+3: reconcile actual outcomes against provider/human evidence; never infer sends or results.
+
+### Required portfolio calendar fields
+Occasion ID, project, jurisdiction, occasion, official source URL, source publication date, confirmed/provisional status, trigger dates, project owner, campaign concept, audience/consent status, draft link/version, QA status, approval state, send status, evidence link, KPI/result, and next action.
+
+### Reporting and controls
+Include upcoming 30/60/90-day occasions in the COO digest, overdue drafts, missing date confirmation, jurisdiction mismatches, approval blockers, and verified results from prior occasions. Keep all project audiences and suppression records separate. PIES may remind and coordinate internally but cannot trigger external email actions. If an occasion is irrelevant to a project's market/audience, record NOT_APPLICABLE rather than forcing a campaign.
