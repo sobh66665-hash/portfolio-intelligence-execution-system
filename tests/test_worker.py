@@ -58,3 +58,17 @@ def test_worker_rejects_path_traversal_even_if_payload_is_tampered(tmp_path):
             "payload": {"checks": ["docs/../secret.txt"]}}
     with pytest.raises(PolicyDenied):
         audit_authorized_files(task, root)
+
+
+def test_read_only_worker_refuses_non_read_authorized_operation(tmp_path):
+    root = tmp_path / "repo"
+    (root / "docs").mkdir(parents=True)
+    (root / "docs" / "guide.md").write_text("# Guide\\n", encoding="utf-8")
+    runtime = make_runtime(tmp_path)
+    task = runtime.enqueue("wo-worker", "repo-validation",
+        {"checks": ["docs/guide.md"]}, "worker-write-op", ["docs/guide.md"], "run_tests", max_attempts=1)
+    worker = LocalWorker(runtime, "docs-auditor", root)
+    output = worker.run_once()
+    assert output["status"] == "dead_letter"
+    assert "read-only worker refuses" in output["error"]
+    assert runtime.task(task["id"])["status"] == "dead_letter"
