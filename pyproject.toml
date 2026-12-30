@@ -8,6 +8,7 @@ description = "Policy-first bounded orchestration runtime MVP"
 requires-python = ">=3.11"
 dependencies = []
 [project.scripts]
-pies-runtime = "pies_runtime.cli:main"\npies-worker = "pies_runtime.worker_cli:main"
+pies-runtime = "pies_runtime.cli:main"
+pies-worker = "pies_runtime.worker_cli:main"
 [tool.setuptools]
 packages = ["pies_runtime"]
