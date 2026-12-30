@@ -164,6 +164,7 @@ class PIESRuntime:
             raise PolicyDenied("idempotency key required")
         if not 1 <= max_attempts <= 5:
             raise PolicyDenied("max_attempts must be 1..5")
+        scoped_key = f"work-order:{wo}:{key}"
         with self.db() as conn:
             conn.execute("BEGIN IMMEDIATE")
             order = self.active_order(conn, wo)
@@ -172,7 +173,7 @@ class PIESRuntime:
             if operation not in json.loads(order["operations"]):
                 raise PolicyDenied("operation outside work order")
             self.validate_paths(paths, json.loads(order["allowed_paths"]))
-            old = conn.execute("SELECT id,status FROM tasks WHERE idempotency_key=?", (key,)).fetchone()
+            old = conn.execute("SELECT id,status FROM tasks WHERE idempotency_key=?", (scoped_key,)).fetchone()
             if old:
                 return {"id": old["id"], "status": old["status"], "duplicate": True}
             task_id, created = str(uuid.uuid4()), stamp()
@@ -181,7 +182,7 @@ class PIESRuntime:
                 idempotency_key,status,attempts,max_attempts,available_at,created_at,updated_at,
                 authorized_paths,authorized_operation) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (task_id, wo, order["project_id"], order["agent_id"], family,
-                 json.dumps(payload, sort_keys=True), key, "queued", 0, max_attempts,
+                 json.dumps(payload, sort_keys=True), scoped_key, "queued", 0, max_attempts,
                  created, created, created, json.dumps(paths), operation),
             )
             self.event(conn, actor, order["project_id"], "task.enqueued", task_id, "accepted",
