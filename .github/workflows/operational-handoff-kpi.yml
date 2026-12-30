@@ -5,6 +5,9 @@ on:
     paths:
       - "scripts/validate_work_item.py"
       - "tests/test_work_item_validation.py"
+      - "scripts/generate_ops_kpi_report.py"
+      - "tests/test_ops_kpi_report.py"
+      - "registry/operations/work_items.json"
       - "docs/governance/HANDOFF_TIME_KPI_EXECUTION_STANDARD.md"
       - ".github/workflows/operational-handoff-kpi.yml"
   pull_request:
@@ -12,6 +15,9 @@ on:
     paths:
       - "scripts/validate_work_item.py"
       - "tests/test_work_item_validation.py"
+      - "scripts/generate_ops_kpi_report.py"
+      - "tests/test_ops_kpi_report.py"
+      - "registry/operations/work_items.json"
       - "docs/governance/HANDOFF_TIME_KPI_EXECUTION_STANDARD.md"
       - ".github/workflows/operational-handoff-kpi.yml"
   workflow_dispatch:
@@ -30,4 +36,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate handover and KPI contracts
-        run: python -m unittest tests.test_work_item_validation -v
+        run: python -m unittest tests.test_work_item_validation tests.test_ops_kpi_report -v
+      - name: Generate operational KPI snapshot
+        run: python scripts/generate_ops_kpi_report.py
+      - name: Upload KPI snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: pies-operational-kpi-snapshot
+          path: reports/generated/ops-kpi-summary.*
+          if-no-files-found: error
