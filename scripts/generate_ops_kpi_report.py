@@ -3,7 +3,8 @@ from __future__ import annotations
 import argparse, json
 from datetime import datetime, timezone
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
+from scripts.validate_work_item import validate_work_item
 
 
 def parse_ts(value):
@@ -51,7 +52,7 @@ def build_report(items, as_of):
         "on_time_accepted_delivery":metric(safe_ratio(len(on_time),len(due)),len(on_time),len(due)),
         "first_pass_acceptance":metric(safe_ratio(len(first_pass),len(accepted)),len(first_pass),len(accepted)),
         "evidence_completeness":metric(safe_ratio(present,required),present,required),
-        "handover_ack_latency_median_minutes":metric(sorted(latencies)[len(latencies)//2] if latencies else None,len(latencies),len(handoffs),"minutes"),
+        "handover_ack_latency_median_minutes":metric(median(latencies) if latencies else None,len(latencies),len(handoffs),"minutes"),
         "rework_rate":metric(safe_ratio(sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),sum(1 for x in reviewed if int(x.get("rework_count",0))>0),len(reviewed)),
         "timebox_variance_average_minutes":metric(mean(variances) if variances else None,len(variances),len(variances),"minutes"),
         "blocker_age_max_hours":metric(max(blocker_ages) if blocker_ages else None,len(blocker_ages),len(blocker_ages),"hours"),
@@ -82,6 +83,10 @@ def main():
     items=json.loads(Path(args.input).read_text(encoding="utf-8"))
     if not isinstance(items,list):
         raise SystemExit("work_items.json must contain a JSON array")
+    for index, item in enumerate(items):
+        errors = validate_work_item(item)
+        if errors:
+            raise SystemExit(f"work_items[{index}] invalid: " + "; ".join(errors))
     report=build_report(items,as_of)
     out=Path(args.output_dir); out.mkdir(parents=True,exist_ok=True)
     (out/"ops-kpi-summary.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
