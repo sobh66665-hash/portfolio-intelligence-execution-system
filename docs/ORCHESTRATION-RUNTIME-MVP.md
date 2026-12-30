@@ -23,10 +23,11 @@
 - No persistent scheduler daemon, executor, webhook/API, external integration, secret, deployment, notification or paid service is enabled.
 
 ## Verification
-Run `python -m pip install -e .`, `python -m pip install pytest`, then `python -m pytest -q`. GitHub Actions run #24 on commit `47bbc9cf6b389f077156c9d32bf8df9ccb452958` completed successfully: 23 tests passed.
+Run `python -m pip install -e .`, `python -m pip install pytest`, then `python -m pytest -q`. GitHub Actions run `52802091274` on the rebased branch completed successfully: 27 tests passed, including concurrent-claim, expired-work-order, cross-project and symlink-escape checks.
 
 ## Remaining security gates
 1. Integrate an authenticated owner identity and approval service using an explicitly approved identity provider/host.
 2. Authenticate worker identities and enforce work-order constraints before every tool call.
-3. Add multi-process race, lease-expiry, expired-work-order, cross-project and worker-spoofing tests.
-4. Only after those gates pass, run one isolated, zero-cost, non-production pilot.
+3. Add a true multi-process contention test; current concurrency coverage uses multiple threads and separate SQLite connections.
+4. Add authenticated identity and per-tool enforcement before any live worker can be considered; caller-supplied agent IDs are not authentication.
+5. Only after those gates pass, run one isolated, zero-cost, non-production pilot.
