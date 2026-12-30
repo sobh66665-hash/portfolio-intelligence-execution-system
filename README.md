@@ -31,3 +31,7 @@ The complete initial inventory is maintained in `registry/repositories.json`.
 
 ## Important integration status
 See [STATUS.md](STATUS.md) — the single source of truth for runtime, GitHub connection, spending and open decisions.
+
+
+## Email campaign governance
+- [Email Campaign Governance](docs/governance/EMAIL_CAMPAIGN_GOVERNANCE.md) — portfolio-wide project boundaries, approval lifecycle, security gates and campaign KPIs. PIES itself is restricted to internal digests and governance alerts.
