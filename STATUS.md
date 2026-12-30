@@ -14,7 +14,7 @@
 ## Runtime
 - Local SQLite control-plane MVP supports bounded work orders, queued tasks, idempotency, agent-bound leases, bounded retries, dead-letter handling, schedule ticks and append-only application-level audit events.
 - Task-level authorized paths and operation are persisted and returned in the claim envelope; malformed, non-canonical, empty and traversal paths are rejected. The local worker refuses non-read operations and queue/schedule APIs require object payloads.
-- Latest rebased runtime CI run `52802091274` passed all 27 tests; governance CI run `52801941600` also passed. These results apply to the Draft PR branch, not to `main`.
+- Latest rebased runtime CI run `52802556334` passed all 30 tests; governance CI run `52802276363` passed the registry and automation checks. These results apply to the Draft PR branch, not to `main`.
 - No authenticated owner approval service or authenticated worker identity exists. Approval fields and agent IDs are not proof of identity.
 - No hosted runtime, persistent worker/daemon, webhook, live agent executor or per-tool enforcement is connected. Scheduler ticks enqueue only when explicitly invoked.
 - Ruflo is **not** installed or activated. It remains an evaluation candidate only.
