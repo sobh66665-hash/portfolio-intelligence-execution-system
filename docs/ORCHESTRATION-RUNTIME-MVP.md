@@ -23,7 +23,7 @@
 - No persistent scheduler daemon, executor, webhook/API, external integration, secret, deployment, notification or paid service is enabled.
 
 ## Verification
-Run `python -m pip install -e .`, `python -m pip install pytest`, then `python -m pytest -q`. The last completed CI run at the earlier hardening commit reported 17 passed; the current v0.1.2 commit has a new GitHub Actions run queued, so its result is not yet confirmed.
+Run `python -m pip install -e .`, `python -m pip install pytest`, then `python -m pytest -q`. GitHub Actions run #24 on commit `47bbc9cf6b389f077156c9d32bf8df9ccb452958` completed successfully: 23 tests passed.
 
 ## Remaining security gates
 1. Integrate an authenticated owner identity and approval service using an explicitly approved identity provider/host.
