@@ -171,3 +171,15 @@ def test_multiprocess_claimers_cannot_claim_the_same_task(tmp_path):
     nonempty = [result for result in claimed if result is not None]
     assert len(nonempty) == 1
     assert nonempty[0]["id"] == task["id"]
+
+
+
+def test_idempotency_keys_are_scoped_to_work_order(tmp_path):
+    runtime = make_runtime(tmp_path)
+    runtime.register_work_order(order(id="wo-other", project_id="other-project", agent_id="other-agent"))
+    first = runtime.enqueue("wo-test", "repo-validation", {}, "same-key", ["docs/a.md"], "read")
+    second = runtime.enqueue("wo-other", "repo-validation", {}, "same-key", ["docs/a.md"], "read")
+    duplicate = runtime.enqueue("wo-test", "repo-validation", {}, "same-key", ["docs/a.md"], "read")
+    assert first["id"] != second["id"]
+    assert duplicate["id"] == first["id"]
+    assert duplicate["duplicate"] is True
