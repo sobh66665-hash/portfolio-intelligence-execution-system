@@ -2,17 +2,21 @@
 
 > Other documents link here instead of repeating the connection state. Update **only this file** when the state changes.
 
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-30
 
 ## Governance and autonomy
 - Bounded-autonomy Profiles A–D and the owner-approved work-order model are documented and merged.
 - Hub advisor skills remain read-only; execution-capable agents will be separate roles governed by PIES.
 - Implementation plan: [AUTONOMY-IMPLEMENTATION-PLAN.md](docs/AUTONOMY-IMPLEMENTATION-PLAN.md).
-- Runtime enforcement is not implemented yet.
 - Repository-level governance automation is merged to `main`: change-triggered registry/policy validation plus a daily 10:00 Asia/Riyadh health check. It does not dispatch agents.
+- Runtime MVP hardening is proposed in Draft PR #5 / replacement PR; no runtime code is merged to `main`.
 
 ## Runtime
-- A local SQLite control-plane MVP is under review on `feat/pies-orchestration-runtime-mvp` (Draft PR #5); it is not merged or connected to agents.
+- Local SQLite control-plane MVP supports bounded work orders, queued tasks, idempotency, agent-bound leases, bounded retries, dead-letter handling, schedule ticks and append-only application-level audit events.
+- Task-level authorized paths and operation are persisted and returned in the claim envelope; malformed, non-canonical, empty and traversal paths are rejected. The local worker refuses non-read operations and queue/schedule APIs require object payloads.
+- Latest feature-branch CI run #24 passed all 23 tests. This result applies to the feature branch, not to `main`.
+- No authenticated owner approval service or authenticated worker identity exists. Approval fields and agent IDs are not proof of identity.
+- No hosted runtime, persistent worker/daemon, webhook, live agent executor or per-tool enforcement is connected. Scheduler ticks enqueue only when explicitly invoked.
 - Ruflo is **not** installed or activated. It remains an evaluation candidate only.
 
 ## GitHub connection
