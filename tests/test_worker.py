@@ -72,3 +72,18 @@ def test_read_only_worker_refuses_non_read_authorized_operation(tmp_path):
     assert output["status"] == "dead_letter"
     assert "read-only worker refuses" in output["error"]
     assert runtime.task(task["id"])["status"] == "dead_letter"
+
+
+
+def test_worker_rejects_symlink_that_escapes_project_root(tmp_path):
+    root = tmp_path / "repo"
+    outside = tmp_path / "outside"
+    (root / "docs").mkdir(parents=True)
+    outside.mkdir()
+    (outside / "private.txt").write_text("private", encoding="utf-8")
+    (root / "docs" / "linked").symlink_to(outside, target_is_directory=True)
+    task = {"agent_id": "docs-auditor", "task_family": "repo-validation",
+            "authorized_paths": ["docs/linked/private.txt"],
+            "payload": {"checks": ["docs/linked/private.txt"]}}
+    with pytest.raises(PolicyDenied, match="resolved path escapes project root"):
+        audit_authorized_files(task, root)
