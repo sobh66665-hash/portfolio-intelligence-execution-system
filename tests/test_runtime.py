@@ -69,7 +69,7 @@ def test_profile_c_and_production_denied(tmp_path):
     with pytest.raises(PolicyDenied):
         runtime.register_work_order(order(id="prod",environment="production"))
 
-@pytest.mark.parametrize("paths",[[],[""],["../secret"],["/etc/passwd"],["docs/../../.env"],["docs\\\\..\\\\.env"],["docs/file\\\\evil"]])
+@pytest.mark.parametrize("paths",[[],[""],["../secret"],["/etc/passwd"],["docs/../../.env"],["docs\\\\..\\\\.env"],["docs/file\\\\evil"],["docs//file.md"],["docs/./file.md"]])
 def test_invalid_or_empty_paths_are_denied(tmp_path, paths):
     runtime = make_runtime(tmp_path)
     with pytest.raises(PolicyDenied):
