@@ -6,13 +6,13 @@ from pies_runtime.runtime import PIESRuntime, PolicyDenied
 from pies_runtime.worker import LocalWorker, audit_authorized_files
 
 
-def make_runtime(tmp_path):
+def make_runtime(tmp_path, permitted_operations=("read",)):
     runtime = PIESRuntime(tmp_path / "runtime.sqlite3")
     now = datetime.now(timezone.utc)
     runtime.register_work_order({
         "id": "wo-worker", "project_id": "pilot", "repository": "owner/repo",
         "agent_id": "docs-auditor", "profile": "B", "task_family": "repo-validation",
-        "allowed_paths": ["docs/"], "permitted_operations": ["read"],
+        "allowed_paths": ["docs/"], "permitted_operations": list(permitted_operations),
         "environment": "sandbox", "max_incremental_cost_usd": 0,
         "starts_at": now.isoformat(),
         "expires_at": (now + timedelta(hours=2)).isoformat(),
@@ -64,7 +64,7 @@ def test_read_only_worker_refuses_non_read_authorized_operation(tmp_path):
     root = tmp_path / "repo"
     (root / "docs").mkdir(parents=True)
     (root / "docs" / "guide.md").write_text("# Guide\\n", encoding="utf-8")
-    runtime = make_runtime(tmp_path)
+    runtime = make_runtime(tmp_path, permitted_operations=("read", "run_tests"))
     task = runtime.enqueue("wo-worker", "repo-validation",
         {"checks": ["docs/guide.md"]}, "worker-write-op", ["docs/guide.md"], "run_tests", max_attempts=1)
     worker = LocalWorker(runtime, "docs-auditor", root)
