@@ -4,7 +4,10 @@ import argparse, json
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean, median
-from scripts.validate_work_item import validate_work_item
+try:
+    from .validate_work_item import validate_work_item
+except ImportError:  # Direct script execution from the scripts/ directory.
+    from validate_work_item import validate_work_item
 
 
 def parse_ts(value):
