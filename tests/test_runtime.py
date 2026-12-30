@@ -69,7 +69,7 @@ def test_profile_c_and_production_denied(tmp_path):
     with pytest.raises(PolicyDenied):
         runtime.register_work_order(order(id="prod",environment="production"))
 
-@pytest.mark.parametrize("paths",[[],[""],["../secret"],["/etc/passwd"],["docs/../../.env"],["docs\\\\..\\\\.env"]])
+@pytest.mark.parametrize("paths",[[],[""],["../secret"],["/etc/passwd"],["docs/../../.env"],["docs\\\\..\\\\.env"],["docs/file\\\\evil"]])
 def test_invalid_or_empty_paths_are_denied(tmp_path, paths):
     runtime = make_runtime(tmp_path)
     with pytest.raises(PolicyDenied):
@@ -98,3 +98,15 @@ def test_old_database_schema_is_migrated(tmp_path):
     with reopened.db() as conn:
         columns = {row["name"] for row in conn.execute("PRAGMA table_info(tasks)")}
     assert "authorized_paths" in columns and "authorized_operation" in columns
+
+
+def test_enqueue_rejects_non_object_payload(tmp_path):
+    runtime = make_runtime(tmp_path)
+    with pytest.raises(PolicyDenied, match="payload must be a JSON object"):
+        runtime.enqueue("wo-test", "repo-validation", ["not", "an", "object"], "bad-payload", ["docs/a.md"], "read")
+
+
+def test_schedule_rejects_non_object_payload(tmp_path):
+    runtime = make_runtime(tmp_path)
+    with pytest.raises(PolicyDenied, match="payload must be a JSON object"):
+        runtime.add_schedule("wo-test", "bad-payload", 3600, "repo-validation", "not-an-object", ["docs/a.md"], "read")
