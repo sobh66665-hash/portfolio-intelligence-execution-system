@@ -114,6 +114,9 @@ class PIESRuntime:
                 raise PolicyDenied("path entries must be non-empty strings")
             if "\\" in path or path.startswith("/") or "\x00" in path:
                 raise PolicyDenied(f"invalid path: {path!r}")
+            raw_parts = path.split("/")
+            if any(part in ("", ".", "..") for part in raw_parts[:-1]) or raw_parts[-1] in (".", ".."):
+                raise PolicyDenied(f"non-canonical path: {path!r}")
             parsed = PurePosixPath(path)
             if any(part in ("..", ".") for part in parsed.parts):
                 raise PolicyDenied(f"invalid path traversal: {path}")
