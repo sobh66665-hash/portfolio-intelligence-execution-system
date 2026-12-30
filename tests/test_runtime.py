@@ -183,3 +183,14 @@ def test_idempotency_keys_are_scoped_to_work_order(tmp_path):
     assert first["id"] != second["id"]
     assert duplicate["id"] == first["id"]
     assert duplicate["duplicate"] is True
+
+
+
+def test_legacy_unscoped_idempotency_key_is_preserved_for_same_work_order(tmp_path):
+    runtime = make_runtime(tmp_path)
+    original = runtime.enqueue("wo-test", "repo-validation", {}, "legacy-key", ["docs/a.md"], "read")
+    with runtime.db() as conn:
+        conn.execute("UPDATE tasks SET idempotency_key=? WHERE id=?", ("legacy-key", original["id"]))
+    duplicate = runtime.enqueue("wo-test", "repo-validation", {}, "legacy-key", ["docs/a.md"], "read")
+    assert duplicate["id"] == original["id"]
+    assert duplicate["duplicate"] is True
