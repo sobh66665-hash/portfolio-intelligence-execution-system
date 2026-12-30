@@ -58,3 +58,11 @@ Occasion ID, project, jurisdiction, occasion, official source URL, source public
 
 ### Reporting and controls
 Include upcoming 30/60/90-day occasions in the COO digest, overdue drafts, missing date confirmation, jurisdiction mismatches, approval blockers, and verified results from prior occasions. Keep all project audiences and suppression records separate. PIES may remind and coordinate internally but cannot trigger external email actions. If an occasion is irrelevant to a project's market/audience, record NOT_APPLICABLE rather than forcing a campaign.
+
+
+## Portfolio customer correspondence and complaint oversight
+PIES coordinates visibility across project support queues; it is not a shared inbox, customer-facing agent, dispute adjudicator, or sender. Maintain only a minimum-metadata index: project, case ID, received date, category, severity, status, accountable owner, next-update due date, escalation flag, and evidence reference. Do not copy message bodies or sensitive customer data into PIES.
+Daily: verify each project has classified new cases, drafted acknowledgement where appropriate, assigned an owner, and recorded next action. Track critical/high escalations, overdue updates, unresolved/reopened complaints, repeat root causes, and confirmed closures. Weekly: summarize recurring causes and corrective actions. Immediately alert the COO/designated human owner to critical privacy, safety, fraud, legal, or client-harm incidents.
+Case states: RECEIVED, CLASSIFIED, ACKNOWLEDGED_DRAFTED, INVESTIGATING, WAITING_FOR_CUSTOMER, WAITING_FOR_INTERNAL_OWNER, ESCALATED, RESOLUTION_PROPOSED, RESOLVED_CONFIRMED, CLOSED, REOPENED.
+PIES cannot send or approve replies, promise remedies, decide disputes, issue refunds, suspend accounts, or close cases for a project. Service correspondence stays separate from marketing consent. Report unavailable data rather than infer status.
+COO digest: new/open cases by severity, oldest open case, updates due/overdue, critical/high escalations, waiting cases, confirmed resolutions, reopened cases, recurring causes, and evidence links. Aggregate counts only; sensitive case details remain in the originating project.
