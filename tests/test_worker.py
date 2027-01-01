@@ -117,4 +117,4 @@ def test_scheduled_read_only_work_item_runs_end_to_end(tmp_path):
     assert stored["status"] == "succeeded"
     assert stored["result"]["files_checked"] == ["docs/guide.md"]
     events = runtime.audit(limit=20)
-    assert any(event["event_type"] == "task.completed" and event["task_id"] == output["task_id"] for event in events)
+    assert any(event["action"] == "task.completed" and event["task_id"] == output["task_id"] for event in events)
