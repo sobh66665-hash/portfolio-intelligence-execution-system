@@ -87,3 +87,34 @@ def test_worker_rejects_symlink_that_escapes_project_root(tmp_path):
             "payload": {"checks": ["docs/linked/private.txt"]}}
     with pytest.raises(PolicyDenied, match="resolved path escapes project root"):
         audit_authorized_files(task, root)
+
+def test_scheduled_read_only_work_item_runs_end_to_end(tmp_path):
+    root = tmp_path / "repo"
+    (root / "docs").mkdir(parents=True)
+    (root / "docs" / "guide.md").write_text("# Guide\\n", encoding="utf-8")
+    runtime = make_runtime(tmp_path)
+
+    runtime.add_schedule(
+        "wo-worker",
+        "daily-docs-audit",
+        3600,
+        "repo-validation",
+        {"checks": ["docs/guide.md"]},
+        ["docs/guide.md"],
+        "read",
+    )
+    tick = runtime.tick_schedules()
+    assert tick["created_count"] == 1
+
+    worker = LocalWorker(runtime, "docs-auditor", root)
+    output = worker.run_once()
+
+    assert output["status"] == "succeeded"
+    assert output["result"]["files_checked"] == ["docs/guide.md"]
+    assert output["result"]["read_only"] is True
+    assert output["result"]["external_calls"] == 0
+    stored = runtime.task(output["task_id"])
+    assert stored["status"] == "succeeded"
+    assert stored["result"]["files_checked"] == ["docs/guide.md"]
+    events = runtime.audit(limit=20)
+    assert any(event["action"] == "task.completed" and event["task_id"] == output["task_id"] for event in events)
