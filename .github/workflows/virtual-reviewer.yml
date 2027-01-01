@@ -1,0 +1,30 @@
+name: Virtual Reviewer — Evidence & Policy (Non-Approving)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: virtual-reviewer-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout reviewer engine at the workflow revision
+        uses: actions/checkout@v4
+        with:
+          repository: sobh66665-hash/portfolio-intelligence-execution-system
+          ref: ${{ github.workflow_sha }}
+          path: .pies-reviewer
+      - name: Run deterministic review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python .pies-reviewer/scripts/virtual_reviewer.py
