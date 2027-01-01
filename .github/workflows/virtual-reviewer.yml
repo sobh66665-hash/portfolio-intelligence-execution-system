@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: sobh66665-hash/portfolio-intelligence-execution-system
-          ref: ${{ github.workflow_sha }}
+          ref: f5dbce443f3c1e6a556de5cd014715d9835547ca
           path: .pies-reviewer
       - name: Run deterministic review
         env:
