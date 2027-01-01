@@ -71,7 +71,7 @@ def evaluate(pr: dict, files: list[dict], checks: list[dict]) -> str:
         "- Checks PR metadata, changed-path risk, selected secret markers, and check status only.",
         "- Does not establish business correctness, application behavior, or runtime execution.",
         "- Never approves, requests changes, merges, or changes permissions.",
-        "- Does not replace a genuinely independent human reviewer.",
+        "- This does not replace a genuinely independent human reviewer.",
         "- High-risk paths require genuine human review.",
     ])
 
