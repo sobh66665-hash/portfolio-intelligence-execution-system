@@ -57,12 +57,16 @@ def evaluate(pr: dict, files: list[dict], checks: list[dict]) -> str:
     missing = [label for label, pattern in required.items() if not re.search(pattern, body, re.I | re.M)]
     if missing:
         findings.append("- MEDIUM — PR description missing section(s): " + ", ".join(missing) + ".")
-    bad_checks = [c for c in checks if c.get("name") != "Virtual Reviewer — Evidence & Policy (Non-Approving)"
-                  and (c.get("status") != "completed" or c.get("conclusion") not in {"success", "neutral", "skipped"})]
+    bad_checks = [c for c in checks if c.get("status") == "completed"
+                  and c.get("conclusion") not in {"success", "neutral", "skipped"}]
+    pending_checks = [c for c in checks if c.get("status") != "completed"]
     if bad_checks:
         names = ", ".join(f"{c.get('name')}={c.get('conclusion') or c.get('status')}" for c in bad_checks)
-        findings.append(f"- HIGH — checks incomplete or failing: {names}.")
+        findings.append(f"- HIGH — completed checks failing: {names}.")
         risk = "HIGH"
+    if pending_checks:
+        names = ", ".join(c.get("name", "unnamed") for c in pending_checks)
+        findings.append(f"- INFO — checks still running at review time: {names}; their final result must be rechecked.")
     if not findings:
         findings.append("- No deterministic policy/evidence issue detected. This is not proof of correctness.")
     return "\n".join([
