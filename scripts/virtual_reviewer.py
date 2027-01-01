@@ -14,7 +14,9 @@ SECRET_PATTERNS = [
 ]
 
 def classify_path(path: str) -> str:
-    normalized = path.replace("\\", "/").lstrip("./")
+    normalized = path.replace("\\", "/")
+    if normalized.startswith("./"):
+        normalized = normalized[2:]
     if HIGH_RISK.search(normalized): return "HIGH"
     if SOURCE_CODE.search(normalized): return "MEDIUM"
     return "LOW"
