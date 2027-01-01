@@ -1,6 +1,6 @@
 """Non-approving GitHub PR evidence and policy reviewer."""
 from __future__ import annotations
-import json, os, re, sys, urllib.error, urllib.request
+import json, os, re, sys, urllib.request
 
 API = "https://api.github.com"
 HIGH_RISK = re.compile(r"(^|/)(\.github/workflows/|.*migrations?/|.*secrets?/|.*deploy|.*infra|.*auth|.*payment|.*billing|.*permission)", re.I)
@@ -24,9 +24,8 @@ def classify_path(path: str) -> str:
 def find_secret_marker(patch: str) -> bool:
     return any(pattern.search(patch or "") for pattern in SECRET_PATTERNS)
 
-def api_request(token: str, path: str, method: str = "GET", payload=None):
-    data = None if payload is None else json.dumps(payload).encode("utf-8")
-    request = urllib.request.Request(API + path, data=data, method=method, headers={
+def api_request(token: str, path: str):
+    request = urllib.request.Request(API + path, headers={
         "Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}",
         "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json",
         "User-Agent": "PIES-Virtual-Reviewer",
@@ -99,12 +98,7 @@ def main() -> int:
     report = evaluate(pr, files, checks)
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle: handle.write(report + "\n")
-    try:
-        api_request(token, prefix + "/reviews", "POST",
-                    {"body": report, "event": "COMMENT", "commit_id": pr["head"]["sha"]})
-        print("Posted a non-approving automated COMMENT review.")
-    except urllib.error.HTTPError as error:
-        print(f"Could not post PR comment (HTTP {error.code}); report remains in job summary.")
+    print("Virtual reviewer report written to the GitHub Actions job summary (read-only; no PR state changed).")
     return 0
 
 if __name__ == "__main__":
