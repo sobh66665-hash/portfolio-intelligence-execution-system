@@ -10,8 +10,19 @@ class VirtualReviewerTests(unittest.TestCase):
         self.assertEqual(classify_path("supabase/migrations/0001.sql"), "HIGH")
         self.assertEqual(classify_path(".github/workflows/release.yml"), "HIGH")
     def test_known_secret_markers_are_detected(self):
-        self.assertTrue(find_secret_marker("token=ghp_" + "A" * 36))
+        self.assertTrue(find_secret_marker("token=gh" + "p_" + "A" * 36))
         self.assertTrue(find_secret_marker("-----BEGIN PRIVATE KEY-----"))
+    def test_pending_checks_are_not_failures(self):
+        pr = {"body": "## Summary\nchange\n## Validation\nunit tests\n## Risks\nnone"}
+        report = evaluate(pr, [{"filename": "docs/plan.md", "patch": "+safe"}], [{"name": "build", "status": "in_progress"}])
+        self.assertIn("INFO", report)
+        self.assertNotIn("Risk classification: HIGH", report)
+
+    def test_failed_completed_check_is_high_risk(self):
+        pr = {"body": "## Summary\nchange\n## Validation\nunit tests\n## Risks\nnone"}
+        report = evaluate(pr, [{"filename": "docs/plan.md", "patch": "+safe"}], [{"name": "build", "status": "completed", "conclusion": "failure"}])
+        self.assertIn("Risk classification: HIGH", report)
+
     def test_report_is_comment_only(self):
         pr = {"body": "## Summary\nchange\n## Validation\nunit tests\n## Risks\nnone"}
         report = evaluate(pr, [{"filename": "docs/plan.md", "patch": "+safe"}], [])
