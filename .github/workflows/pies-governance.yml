@@ -9,6 +9,8 @@ on:
       - "docs/architecture/**"
       - "docs/AUTONOMY-IMPLEMENTATION-PLAN.md"
       - "scripts/**"
+      - ".github/workflows/virtual-reviewer.yml"
+      - "tests/**"
       - "tests/**"
       - ".github/workflows/virtual-reviewer.yml"
       - "STATUS.md"
