@@ -1,7 +1,7 @@
 name: Virtual Reviewer — Evidence & Policy (Non-Approving)
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
 
