@@ -1,13 +1,13 @@
 name: Virtual Reviewer — Evidence & Policy (Non-Approving)
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
 
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
 
 concurrency:
   group: virtual-reviewer-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: sobh66665-hash/portfolio-intelligence-execution-system
-          ref: f5dbce443f3c1e6a556de5cd014715d9835547ca
+          ref: 4db9bfc7948c1186e8f5b593c3728f78eacaf7df
           path: .pies-reviewer
       - name: Run deterministic review
         env:
