@@ -11,7 +11,7 @@ class VirtualReviewerTests(unittest.TestCase):
         self.assertEqual(classify_path(".github/workflows/release.yml"), "HIGH")
     def test_known_secret_markers_are_detected(self):
         self.assertTrue(find_secret_marker("token=gh" + "p_" + "A" * 36))
-        self.assertTrue(find_secret_marker("-----BEGIN PRIVATE KEY-----"))
+        self.assertTrue(find_secret_marker("-" * 5 + "BEGIN " + "PRIVATE KEY" + "-" * 5))
     def test_pending_checks_are_not_failures(self):
         pr = {"body": "## Summary\nchange\n## Validation\nunit tests\n## Risks\nnone"}
         report = evaluate(pr, [{"filename": "docs/plan.md", "patch": "+safe"}], [{"name": "build", "status": "in_progress"}])
