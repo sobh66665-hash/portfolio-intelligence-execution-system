@@ -8,13 +8,13 @@
     {
       "repository_full_name": "sobh66665-hash/i-skills-agents-hub-",
       "default_branch": "main",
-      "visibility": "public",
+      "visibility": "private",
       "project_family": "portfolio-council",
       "description": "canonical advisory-skill hub",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "Unauthenticated GitHub REST API check on 2027-01-02 returned HTTP 404 (not publicly reachable); owner-connected repository listing confirms the repository exists."
     },
     {
       "repository_full_name": "sobh66665-hash/ruflo",
