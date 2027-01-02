@@ -3,6 +3,14 @@ on:
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/weekly_portfolio_health.py"
+      - "tests/test_weekly_portfolio_health.py"
+      - "registry/repositories.json"
+      - "costs/cost_ledger.csv"
+      - ".github/workflows/weekly-portfolio-health.yml"
 permissions:
   contents: read
 concurrency:
