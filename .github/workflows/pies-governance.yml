@@ -52,6 +52,8 @@ jobs:
           python-version: "3.12"
       - name: Validate repository registry
         run: python scripts/validate_registry.py
+      - name: Verify anonymous GitHub visibility
+        run: python scripts/check_anonymous_visibility.py
       - name: Validate automation governance
         run: python scripts/validate_automation.py
       - name: Test virtual reviewer policy logic
