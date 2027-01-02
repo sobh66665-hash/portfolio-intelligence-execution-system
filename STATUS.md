@@ -18,7 +18,7 @@
 - The CLI runs one local worker iteration; it is not a persistent daemon.
 - Runtime tests are defined under `tests/` and CI runs `python -m pytest -q`. The latest verified main-branch runtime test run available at reconciliation is [GitHub Actions run 53172950954](https://github.com/sobh66665-hash/portfolio-intelligence-execution-system/actions/runs/53172950954).
 - No authenticated owner approval service or authenticated worker identity exists. Approval fields and agent IDs are not proof of identity.
-- No hosted runtime, persistent worker, webhook, live agent executor or per-tool enforcement is connected.
+- No hosted runtime, persistent worker, webhook, live agent executor or per-tool enforcement is connected. Any maintenance PR on this branch remains unmerged; no change is pushed to main.
 - Scheduler ticks enqueue only when explicitly invoked; a scheduled workflow that validates policy is not an agent scheduler.
 - Ruflo is not installed or activated. It remains an evaluation candidate only.
 
