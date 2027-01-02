@@ -195,5 +195,21 @@
       "runtime_connected": false,
       "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
     }
+  ],
+  "name_exceptions": [
+    {
+      "repository_full_name": "sobh66665-hash/i-skills-agents-hub-",
+      "reason": "Existing repository slug ends in a hyphen; changing the GitHub repository name is an owner-controlled identity/URL migration, not a registry cleanup."
+    },
+    {
+      "repository_full_name": "sobh66665-hash/freelance-services-growth-ageNt",
+      "reason": "Existing GitHub repository slug contains uppercase characters; renaming it would change its canonical URL and integrations."
+    }
+  ],
+  "lifecycle_exceptions": [
+    {
+      "repository_full_name": "sobh66665-hash/ruflo",
+      "reason": "Lifecycle classification is intentionally unresolved; do not infer canonical, reference, or frozen status from the README-only snapshot."
+    }
   ]
 }
