@@ -33,5 +33,9 @@ The complete initial inventory is maintained in `registry/repositories.json`.
 See [STATUS.md](STATUS.md) — the single source of truth for runtime, GitHub connection, spending and open decisions.
 
 
+## Development checks
+
+Install the development extra and run the same test command used by CI: `python -m pip install -e '.[dev]' && python -m pytest -q`. The runtime suite uses pytest; use pytest rather than `python -m unittest discover -s tests` because pytest-style tests are not unittest test cases.
+
 ## Email campaign governance
 - [Email Campaign Governance](docs/governance/EMAIL_CAMPAIGN_GOVERNANCE.md) — portfolio-wide project boundaries, approval lifecycle, security gates and campaign KPIs. PIES itself is restricted to internal digests and governance alerts.
