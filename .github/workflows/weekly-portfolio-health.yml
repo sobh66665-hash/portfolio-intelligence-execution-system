@@ -1,0 +1,39 @@
+name: Weekly PIES Portfolio Health
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/weekly_portfolio_health.py"
+      - "tests/test_weekly_portfolio_health.py"
+      - "registry/repositories.json"
+      - "costs/cost_ledger.csv"
+      - ".github/workflows/weekly-portfolio-health.yml"
+permissions:
+  contents: read
+concurrency:
+  group: pies-weekly-portfolio-health
+  cancel-in-progress: true
+jobs:
+  portfolio-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate weekly health report
+        run: python scripts/weekly_portfolio_health.py | tee weekly-portfolio-health.md
+      - name: Add report to job summary
+        run: cat weekly-portfolio-health.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload health evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: pies-weekly-portfolio-health
+          path: |
+            reports/generated/weekly-portfolio-health.json
+            reports/generated/weekly-portfolio-health.md
+          if-no-files-found: error

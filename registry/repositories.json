@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
   "registry_status": "initial_read_only_inventory",
-  "last_verified_utc": "2026-12-12",
+  "last_verified_utc": "2027-01-02",
   "default_access_mode": "read_only",
   "sync_mode": "manual_pull_until_runtime_sync_is_approved",
   "repositories": [
     {
       "repository_full_name": "sobh66665-hash/i-skills-agents-hub-",
       "default_branch": "main",
-      "visibility": "public",
+      "visibility": "private",
       "project_family": "portfolio-council",
       "description": "canonical advisory-skill hub",
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "Unauthenticated GitHub REST API check on 2027-01-02 returned HTTP 404 (not publicly reachable); owner-connected repository listing confirms the repository exists."
     },
     {
       "repository_full_name": "sobh66665-hash/ruflo",
@@ -25,7 +25,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/loqta-restaurant-growth-agent",
@@ -36,7 +36,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "active_canonical",
       "canonical_location": "main"
     },
@@ -49,7 +49,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "reference_after_consolidation",
       "canonical_location": "sobh66665-hash/loqta-restaurant-growth-agent/data/leads/fashion.csv"
     },
@@ -62,7 +62,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/freelance-services-growth-ageNt",
@@ -73,7 +73,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-product-technical-agent",
@@ -84,7 +84,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/khdm-investor-dealflow-agent",
@@ -95,7 +95,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "reference_after_consolidation",
       "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/investor-dealflow/"
     },
@@ -108,7 +108,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "active_canonical",
       "canonical_location": "main"
     },
@@ -121,7 +121,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "reference_after_consolidation",
       "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/course-marketing/"
     },
@@ -134,7 +134,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/cfo-insight-2",
@@ -145,7 +145,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "frozen_reference",
       "canonical_location": "sobh66665-hash/khdm-linkedin-growth-agent/modules/shared-content-engine/"
     },
@@ -158,7 +158,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/brand-memory-recall-agent",
@@ -169,7 +169,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12",
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02",
       "lifecycle_status": "frozen_reference",
       "canonical_location": "portfolio-intelligence-execution-system/docs/brand-memory/"
     },
@@ -182,7 +182,7 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
     },
     {
       "repository_full_name": "sobh66665-hash/portfolio-intelligence-execution-system",
@@ -193,7 +193,23 @@
       "access_mode": "read_only",
       "write_authorized": false,
       "runtime_connected": false,
-      "verification": "GitHub repository listing and main-branch tree inspected; visibility confirmed 2026-12-12"
+      "verification": "GitHub repository listing and main-branch tree inspected; anonymous visibility verified 2027-01-02"
+    }
+  ],
+  "name_exceptions": [
+    {
+      "repository_full_name": "sobh66665-hash/i-skills-agents-hub-",
+      "reason": "Existing repository slug ends in a hyphen; changing the GitHub repository name is an owner-controlled identity/URL migration, not a registry cleanup."
+    },
+    {
+      "repository_full_name": "sobh66665-hash/freelance-services-growth-ageNt",
+      "reason": "Existing GitHub repository slug contains uppercase characters; renaming it would change its canonical URL and integrations."
+    }
+  ],
+  "lifecycle_exceptions": [
+    {
+      "repository_full_name": "sobh66665-hash/ruflo",
+      "reason": "Lifecycle classification is intentionally unresolved; do not infer canonical, reference, or frozen status from the README-only snapshot."
     }
   ]
 }
