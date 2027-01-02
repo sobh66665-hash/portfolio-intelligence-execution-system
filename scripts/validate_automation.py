@@ -43,7 +43,7 @@ ignore = read_text(".gitignore")
 checks = [
  ("governance", governance, ["Profile A", "Profile B", "Profile C", "Profile D", "work-order", "stop, disable, delete"]),
  ("architecture", architecture, ["project data and memory isolated by default", "Cost Ledger", "policy/approval gate", "USD 200/month"]),
- ("status", status, ["Runtime", "No hosted runtime"]),
+ ("status", status, ["Runtime", "not a general PIES project-agent runtime"]),
  (".gitignore", ignore, [".env", ".env.*", "!.env.example"]),
 ]
 for label, content, required in checks:
